@@ -33,4 +33,4 @@ Papers with Dr. Pirnia go on the publications page and the research pages. A mem
 
 ## Publishing
 
-Settings, Pages, Build and deployment: Source "Deploy from a branch", branch `main`, folder `/ (root)`. The site then lives at https://chirag300.github.io/mpirnia_web/. To use mpirnia.com, enter it under Custom domain and point the domain's DNS at GitHub Pages.
+Settings, Pages, Build and deployment: Source "Deploy from a branch", branch `main`, folder `/ (root)`. The site then lives at https://chirag300.github.io/Mpirnia_web/ (GitHub Pages needs the repository to be public, or a GitHub Pro account for a private one). To use mpirnia.com, enter it under Custom domain and point the domain's DNS at GitHub Pages.
