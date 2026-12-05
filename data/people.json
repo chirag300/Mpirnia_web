@@ -1,0 +1,701 @@
+{
+ "people": [
+  {
+   "id": "pirnia",
+   "name": "Mehrdad Pirnia",
+   "group": "faculty",
+   "current": true,
+   "role": "Associate Professor, Associate Director of WISA",
+   "years": "",
+   "topic": "AI, optimization and stochastic methods for energy and transportation systems",
+   "cosup": "",
+   "prev": "",
+   "photo": "pirnia",
+   "areas": [
+    "aviation",
+    "microgrids",
+    "markets",
+    "ml",
+    "capstone"
+   ],
+   "keys": [
+    "Pirnia, M."
+   ]
+  },
+  {
+   "id": "parker",
+   "name": "Paul Parker",
+   "group": "faculty",
+   "current": true,
+   "role": "Faculty, University of Waterloo",
+   "years": "",
+   "topic": "Electric aviation research with WISA",
+   "cosup": "",
+   "prev": "",
+   "photo": "parker",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Parker,"
+   ]
+  },
+  {
+   "id": "kearns",
+   "name": "Suzanne Kearns",
+   "group": "faculty",
+   "current": true,
+   "role": "Faculty, University of Waterloo",
+   "years": "",
+   "topic": "Electric aviation research with WISA",
+   "cosup": "",
+   "prev": "",
+   "photo": "kearns",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Kearns,"
+   ]
+  },
+  {
+   "id": "elham",
+   "name": "Elham Soufiani",
+   "group": "pdf",
+   "current": true,
+   "role": "Postdoctoral fellow, Lead WISA research scientist",
+   "years": "Feb 2026 to present",
+   "topic": "Stochastic and optimization models for regional aviation electrification",
+   "cosup": "",
+   "prev": "",
+   "photo": "elham-soufiani",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Soufiani"
+   ]
+  },
+  {
+   "id": "chirag",
+   "name": "Chirag Seth",
+   "group": "phd",
+   "current": true,
+   "role": "PhD candidate",
+   "years": "Jan 2026 to present",
+   "topic": "Learning-based fault detection and diagnosis for HVAC units",
+   "cosup": "",
+   "prev": "MASc 2024 to 2025: reinforcement learning for IoT-based supply chains, with Dr. Jim Bookbinder",
+   "photo": "chirag-seth",
+   "areas": [
+    "ml",
+    "capstone"
+   ],
+   "keys": [
+    "Seth,"
+   ]
+  },
+  {
+   "id": "fei",
+   "name": "Fei Zhang",
+   "group": "phd",
+   "current": true,
+   "role": "PhD candidate",
+   "years": "Sep 2025 to present",
+   "topic": "Inverse optimization in sustainable energy systems",
+   "cosup": "",
+   "prev": "Undergraduate researcher 2024: ML classification for cross-docking versus warehousing",
+   "photo": "fei-zhang",
+   "areas": [
+    "markets"
+   ],
+   "keys": [
+    "Zhang,"
+   ]
+  },
+  {
+   "id": "pablo",
+   "name": "Pablo Verdugo Rivadeneira",
+   "group": "phd",
+   "current": true,
+   "role": "PhD candidate",
+   "years": "Sep 2022 to present",
+   "topic": "Aviation electrification: e-planes and airport microgrids",
+   "cosup": "Dr. Claudio Cañizares",
+   "prev": "",
+   "photo": "pablo-verdugo-rivadeneira",
+   "areas": [
+    "aviation",
+    "microgrids"
+   ],
+   "keys": [
+    "Verdugo"
+   ]
+  },
+  {
+   "id": "marzieh",
+   "name": "Marzieh Mozafari",
+   "group": "phd",
+   "current": true,
+   "role": "PhD candidate, on leave",
+   "years": "from Sep 2023",
+   "topic": "Bilevel programming for multimodal transportation systems",
+   "cosup": "",
+   "prev": "",
+   "photo": "marzieh-mozafari",
+   "areas": [],
+   "keys": [
+    "Mozafari"
+   ]
+  },
+  {
+   "id": "joshua",
+   "name": "Joshua Aivin",
+   "group": "masc",
+   "current": true,
+   "role": "MASc student",
+   "years": "Sep 2025 to present",
+   "topic": "Learning-based energy management for airports with electric planes",
+   "cosup": "",
+   "prev": "Undergraduate researcher 2024: viability of electric planes for Canadian skies",
+   "photo": null,
+   "areas": [
+    "aviation",
+    "microgrids"
+   ],
+   "keys": [
+    "Aivin",
+    "Eivin"
+   ]
+  },
+  {
+   "id": "aamer",
+   "name": "Aamer Akhand",
+   "group": "masc",
+   "current": true,
+   "role": "MASc student",
+   "years": "May 2024 to present",
+   "topic": "Socio-techno-economic analysis of hydrogen systems",
+   "cosup": "Dr. XiaYu Wu",
+   "prev": "",
+   "photo": "aamer-akhand",
+   "areas": [],
+   "keys": [
+    "Akhand"
+   ]
+  },
+  {
+   "id": "fuat",
+   "name": "Fuat Can Beylunioglu",
+   "group": "phd",
+   "current": false,
+   "role": "PhD",
+   "years": "2020 to 2025",
+   "topic": "Explainable neural networks for energy systems",
+   "cosup": "Dr. Robert Duimering",
+   "prev": "",
+   "photo": "fuat-can-beylunioglu",
+   "areas": [
+    "ml"
+   ],
+   "keys": [
+    "Beylunio"
+   ]
+  },
+  {
+   "id": "enrique",
+   "name": "Enrique Vera",
+   "group": "phd",
+   "current": false,
+   "role": "PhD",
+   "years": "2018 to 2023",
+   "topic": "GIS-based stochastic models for planning multi-microgrids",
+   "cosup": "Dr. Claudio Cañizares",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "microgrids"
+   ],
+   "keys": [
+    "Vera,"
+   ]
+  },
+  {
+   "id": "carlos",
+   "name": "Carlos Ceja Espinosa",
+   "group": "phd",
+   "current": false,
+   "role": "PhD",
+   "years": "2018 to 2023",
+   "topic": "Distributed optimization for coordinated microgrid operations",
+   "cosup": "Dr. Claudio Cañizares",
+   "prev": "",
+   "photo": "carlos-ceja-espinosa",
+   "areas": [
+    "microgrids"
+   ],
+   "keys": [
+    "Ceja-Espinosa"
+   ]
+  },
+  {
+   "id": "rafiee",
+   "name": "Ali Rafiee",
+   "group": "masc",
+   "current": false,
+   "role": "MASc",
+   "years": "2020 to 2022",
+   "topic": "Inverse optimization for characterizing energy models",
+   "cosup": "Dr. Michael Pavlin",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "markets"
+   ],
+   "keys": [
+    "Rafiee"
+   ]
+  },
+  {
+   "id": "lotfi",
+   "name": "Amir Lotfi",
+   "group": "masc",
+   "current": false,
+   "role": "MASc",
+   "years": "2020 to 2022",
+   "topic": "Constraint-guided machine learning for energy systems",
+   "cosup": "",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "ml"
+   ],
+   "keys": [
+    "Lotfi"
+   ]
+  },
+  {
+   "id": "menna",
+   "name": "Menna Khaled",
+   "group": "masc",
+   "current": false,
+   "role": "MASc",
+   "years": "2019 to 2021",
+   "topic": "Impact of the pandemic on electricity markets",
+   "cosup": "",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "markets"
+   ],
+   "keys": [
+    "Khaled"
+   ]
+  },
+  {
+   "id": "alik",
+   "name": "Ali Keyvandarian",
+   "group": "pdf",
+   "current": false,
+   "role": "Postdoctoral fellow",
+   "years": "2023 to 2024",
+   "topic": "IoT-based supply chain for perishable produce",
+   "cosup": "",
+   "prev": "",
+   "photo": "ali-keyvandarian",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Keyvandarian"
+   ]
+  },
+  {
+   "id": "maria",
+   "name": "Maria Hanna",
+   "group": "pdf",
+   "current": false,
+   "role": "Postdoctoral fellow",
+   "years": "2023 to 2024",
+   "topic": "Aviation electrification for regional flights",
+   "cosup": "Dr. Claudio Cañizares",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Hanna,"
+   ]
+  },
+  {
+   "id": "shahab",
+   "name": "Shahab Pirnia",
+   "group": "pdf",
+   "current": false,
+   "role": "Postdoctoral fellow",
+   "years": "2023 to 2024",
+   "topic": "Electric planes for tourism",
+   "cosup": "Dr. Daniel Scott",
+   "prev": "",
+   "photo": "shahab-pirnia",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Pirnia, S."
+   ]
+  },
+  {
+   "id": "hassan",
+   "name": "Hassan Shavandi",
+   "group": "pdf",
+   "current": false,
+   "role": "Postdoctoral fellow",
+   "years": "2018 to 2019",
+   "topic": "Non-convex pricing in electricity markets",
+   "cosup": "",
+   "prev": "",
+   "photo": "hassan-shavandi",
+   "areas": [
+    "markets"
+   ],
+   "keys": [
+    "Shavandi"
+   ]
+  },
+  {
+   "id": "maxwell",
+   "name": "Maxwell Lou",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2026",
+   "topic": "ML-based power system planning",
+   "cosup": "",
+   "prev": "",
+   "photo": "maxwell-lou",
+   "areas": [
+    "ml"
+   ],
+   "keys": [
+    "Lou,"
+   ]
+  },
+  {
+   "id": "sharon",
+   "name": "Sharon Gupta",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2026",
+   "topic": "Forecasting state of health of electric plane batteries",
+   "cosup": "",
+   "prev": "",
+   "photo": "sharon-gupta",
+   "areas": [
+    "aviation",
+    "capstone"
+   ],
+   "keys": [
+    "Gupta,"
+   ]
+  },
+  {
+   "id": "elika",
+   "name": "Elika Farokhi",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2026",
+   "topic": "Designing the website for the electric plane project",
+   "cosup": "",
+   "prev": "",
+   "photo": "elika-farokhi",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Farokhi"
+   ]
+  },
+  {
+   "id": "nancy",
+   "name": "Nancy Zhu",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Fall 2025",
+   "topic": "Survey on electric plane readiness",
+   "cosup": "",
+   "prev": "",
+   "photo": "nancy-zhu",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Zhu,"
+   ]
+  },
+  {
+   "id": "bennie",
+   "name": "Bennie Singer",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Fall 2025",
+   "topic": "Network models for regional electric aviation",
+   "cosup": "",
+   "prev": "",
+   "photo": "bennie-singer",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Singer,"
+   ]
+  },
+  {
+   "id": "benjamin",
+   "name": "Benjamin Fogerty",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Summer 2025",
+   "topic": "AI for energy systems",
+   "cosup": "",
+   "prev": "",
+   "photo": "benjamin-fogerty",
+   "areas": [
+    "ml"
+   ],
+   "keys": [
+    "Fogerty"
+   ]
+  },
+  {
+   "id": "hongyi",
+   "name": "Hongyi Xu",
+   "group": "ura",
+   "current": false,
+   "role": "MITACS Globalink researcher",
+   "years": "Summer 2025",
+   "topic": "Microgrids for aviation electrification",
+   "cosup": "",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "microgrids"
+   ],
+   "keys": [
+    "Xu,"
+   ]
+  },
+  {
+   "id": "roshan",
+   "name": "Roshan Karthik",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Summer 2025",
+   "topic": "Electric plane battery performance during idle periods",
+   "cosup": "",
+   "prev": "",
+   "photo": "roshan-karthik",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Karthik"
+   ]
+  },
+  {
+   "id": "davidlu",
+   "name": "David Lu",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2025",
+   "topic": "Designing the back-end for a second e-plane",
+   "cosup": "",
+   "prev": "",
+   "photo": "david-lu",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Lu, D"
+   ]
+  },
+  {
+   "id": "nathan",
+   "name": "Nathan Lu",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "2024",
+   "topic": "Identifying e-plane flight stages using ML",
+   "cosup": "",
+   "prev": "",
+   "photo": "nathan-lu",
+   "areas": [
+    "aviation",
+    "ml"
+   ],
+   "keys": [
+    "Lu, N"
+   ]
+  },
+  {
+   "id": "claudia",
+   "name": "Claudia De Fazio",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Fall 2023",
+   "topic": "Analyzing flight paths for electrification",
+   "cosup": "",
+   "prev": "",
+   "photo": "claudia-de-fazio",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "De Fazio"
+   ]
+  },
+  {
+   "id": "carter",
+   "name": "Carter Ibach",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Summer 2023",
+   "topic": "Analyzing flight paths for electrification",
+   "cosup": "",
+   "prev": "",
+   "photo": "carter-ibach",
+   "areas": [
+    "aviation"
+   ],
+   "keys": [
+    "Ibach"
+   ]
+  },
+  {
+   "id": "srinjoy",
+   "name": "Srinjoy Chatterjee",
+   "group": "ura",
+   "current": false,
+   "role": "MITACS Globalink researcher",
+   "years": "Summer 2022",
+   "topic": "IoT-based supply chain for perishable produce",
+   "cosup": "",
+   "prev": "",
+   "photo": null,
+   "areas": [],
+   "keys": [
+    "Chatterjee"
+   ]
+  },
+  {
+   "id": "mateo",
+   "name": "Mateo Alvarez",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Summer 2021",
+   "topic": "Storage capacity contribution to GHG reduction",
+   "cosup": "",
+   "prev": "",
+   "photo": "mateo-alvarez",
+   "areas": [
+    "markets"
+   ],
+   "keys": [
+    "Alvarez"
+   ]
+  },
+  {
+   "id": "paulchen",
+   "name": "Paul Chen",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2021",
+   "topic": "Simulation of Tesla Powerwall's role in system reliability",
+   "cosup": "",
+   "prev": "",
+   "photo": null,
+   "areas": [
+    "markets"
+   ],
+   "keys": [
+    "Chen, P"
+   ]
+  },
+  {
+   "id": "sophia",
+   "name": "Sophia Stupalo",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2021",
+   "topic": "R-Shiny platform for analyzing engineering attributes",
+   "cosup": "",
+   "prev": "",
+   "photo": "sophia-stupalo",
+   "areas": [],
+   "keys": [
+    "Stupalo"
+   ]
+  },
+  {
+   "id": "jasmin",
+   "name": "Jasmin Zhou",
+   "group": "ura",
+   "current": false,
+   "role": "Undergraduate researcher",
+   "years": "Winter 2020",
+   "topic": "Reinforcement learning in energy management systems",
+   "cosup": "",
+   "prev": "",
+   "photo": "jasmin-zhou",
+   "areas": [
+    "ml"
+   ],
+   "keys": [
+    "Zhou,"
+   ]
+  }
+ ],
+ "partners": {
+  "Waterloo Wellington Flight Centre": [
+   "B. Connors",
+   "M. Scheben",
+   "E. Gabber",
+   "C. Veenstra",
+   "B. Pesowsky",
+   "G. Side"
+  ],
+  "Sealand Aviation": [
+   "N. Marshall",
+   "I. Lamont"
+  ],
+  "University of Waterloo students": [
+   "A. Aquino",
+   "A. Li",
+   "B. Lu",
+   "B. Singer",
+   "D. Pham",
+   "E. Farokhi",
+   "E. Nikolova",
+   "G. Song",
+   "I. Rauf",
+   "S. Gupta",
+   "S. Yong",
+   "T. Doak",
+   "Z. Taylor"
+  ]
+ }
+}

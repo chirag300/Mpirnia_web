@@ -1,0 +1,32 @@
+name: Update publications
+
+on:
+  schedule:
+    - cron: "0 11 * * 1" # Mondays, 6 am in Waterloo (EST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Google Scholar client (best effort)
+        run: pip install scholarly || true
+      - name: Read Google Scholar and OpenAlex
+        run: |
+          python scripts/update_publications.py --selftest
+          python scripts/update_publications.py
+      - name: Rebuild the pages
+        run: python scripts/build.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data *.html research
+          git diff --cached --quiet || (git commit -m "Update publications" && git push)
