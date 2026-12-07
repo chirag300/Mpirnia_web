@@ -287,6 +287,8 @@ THEMES = {
                  ('awair', 'AWAIR', 'Remote detection of HVAC abnormalities for Alert Labs.'),
                  ('electrifly', 'ElectriFly', 'Battery data and management for electric planes.'),
                  ('group18', 'Group 18', 'A latent state-of-health estimate for e-plane batteries.')]}
+TAG = {'aviation': 'Batteries, airports and routes', 'microgrids': 'Local grids with storage', 'markets': 'Pricing and market design',
+       'ml': 'Neural nets for power flow', 'capstone': 'Student teams with industry'}
 SHORT = {'aviation': 'Electric aviation', 'microgrids': 'Microgrids', 'markets': 'Electricity markets', 'ml': 'ML for power systems', 'capstone': 'Capstone projects'}
 PARTNERS = [('wisa', 'WISA', ['aviation'], 'Waterloo Institute for Sustainable Aeronautics. Dr. Pirnia is its Associate Director.'),
             ('wwfc', 'WWFC', ['aviation'], 'Waterloo Wellington Flight Centre, which hosts the electric plane that students train on.'),
@@ -304,7 +306,7 @@ def map_data(r):
     d = {'center': {'img': f'{r}img/people/pirnia.webp', 'role': 'Associate Professor, Management Science and Engineering, University of Waterloo. Associate Director, WISA.',
                     'blurb': 'AI, optimization and stochastic methods for the operation and planning of energy and transportation systems.', 'url': f'{r}publications.html',
                     'papers': pp(sorted(LAB, key=lambda x: -x['year'])), 'hint': 'Associate Professor, University of Waterloo'},
-         'areas': [{'id': k, 'label': n, 'short': SHORT[k], 'blurb': LANE_LINE[k], 'url': f'{r}research/{k}.html', 'papers': pp(pubs_in(k)),
+         'areas': [{'id': k, 'label': n, 'short': SHORT[k], 'tag': TAG[k], 'blurb': LANE_LINE[k], 'url': f'{r}research/{k}.html', 'papers': pp(pubs_in(k)),
                     'count': f'{len(pubs_in(k))} papers' if pubs_in(k) else '4 projects', 'hint': LANE_LINE[k]} for k, n in RESEARCH],
          'themes': [{'id': f'{a}-{i}', 'label': n, 'area': a, 'blurb': t, 'hint': t, 'url': f'{r}research/{a}.html'} for a, ts in THEMES.items() for i, n, t in ts],
          'people': [{'id': p['id'], 'label': p['name'], 'img': img(p), 'initials': ''.join(w[0] for w in p['name'].split()[:2]),
@@ -362,16 +364,15 @@ def home(r):
     zoom = ('<button class="btn btn--quiet btn--sm" type="button" data-zoom="in" aria-label="Zoom in">+</button>'
             '<button class="btn btn--quiet btn--sm" type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>'
             '<button class="btn btn--quiet btn--sm" type="button" data-zoom="reset">Reset</button>'
-            '<button class="btn btn--quiet btn--sm" type="button" data-shuffle>Shake it</button>'
             '<button class="btn btn--quiet btn--sm" type="button" data-pause>Pause</button>')
     split_head = 'style="grid-template-columns:minmax(0,1fr) auto;align-items:end"'
     return f'''
 <section class="map" data-map aria-label="Research map">
-<canvas role="img" aria-label="Interactive map: Dr. Mehrdad Pirnia at the centre, linked to five research areas and to the themes, people and partners of each. The same map is written out below."></canvas>
+<canvas role="img" aria-label="Interactive map: Dr. Mehrdad Pirnia at the centre, linked to five research areas. Hovering over an area shows its themes, people and partners. The same map is written out below."></canvas>
 <div class="map__intro">
 <h1 class="kin" aria-label="Mehrdad Pirnia">{name}</h1>
 <p class="lead">Optimization and AI for cleaner power grids, energy markets and electric flight.</p>
-<p class="map__help">Drag anything on the map. Hover to see what connects, click to open it.</p>
+<p class="map__help">Hover over or tap a research area to see its projects, people and partners. Click it to open its page.</p>
 </div>
 <div class="map__ctrl glass">{zoom}</div>
 <div class="map__legend glass" role="group" aria-label="Open a research area">{legend}</div>

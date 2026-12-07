@@ -65,7 +65,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 .map__intro .lead { max-width: 26ch; }
 .map__help { font-size: var(--text-sm); color: var(--color-muted); max-width: 30ch; }
 .map__ctrl { position: absolute; left: var(--gutter); bottom: var(--space-xl); z-index: var(--z-raised); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); padding: var(--space-xs); border-radius: var(--radius-pill); }
-.map__legend { position: absolute; right: var(--gutter); bottom: var(--space-xl); z-index: var(--z-raised); display: flex; flex-wrap: wrap; gap: var(--space-2xs); max-width: calc(100% - 2 * var(--gutter) - 380px); justify-content: end; padding: var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--color-ink-2); }
+.map__legend { position: absolute; right: var(--gutter); bottom: var(--space-xl); z-index: var(--z-raised); display: flex; flex-wrap: wrap; gap: var(--space-2xs); max-width: calc(100% - 2 * var(--gutter) - 300px); justify-content: end; padding: var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--color-ink-2); }
+@media (min-width: 60.01rem) { .map__legend { display: none; } } /* desktop: the spheres themselves are the legend */
 .map__legend button { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 40px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-pill); background: transparent; font: 500 var(--text-sm)/1 var(--font-body); color: inherit; cursor: pointer; white-space: nowrap; }
 .map__legend button:hover, .map__legend button[aria-pressed="true"] { background: oklch(100% 0 0 / 0.6); color: var(--color-ink); }
 .swatch { flex: none; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--c, var(--color-muted)); box-shadow: inset -2px -2px 3px oklch(30% 0.03 60 / 0.25), inset 2px 2px 2px oklch(100% 0 0 / 0.6); }
