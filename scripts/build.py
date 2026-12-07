@@ -368,11 +368,12 @@ def home(r):
     split_head = 'style="grid-template-columns:minmax(0,1fr) auto;align-items:end"'
     return f'''
 <section class="map" data-map aria-label="Research map">
-<canvas role="img" aria-label="Interactive map: Dr. Mehrdad Pirnia at the centre, linked to five research areas. Hovering over an area shows its themes, people and partners. The same map is written out below."></canvas>
+<canvas role="img" aria-label="Interactive map: Dr. Mehrdad Pirnia at the centre, linked to five research areas. Each area's themes, people and partners are revealed under the pointer, or all at once with the Show all details switch. The same map is written out below."></canvas>
 <div class="map__intro">
 <h1 class="kin" aria-label="Mehrdad Pirnia">{name}</h1>
 <p class="lead">Optimization and AI for cleaner power grids, energy markets and electric flight.</p>
-<p class="map__help">Hover over or tap a research area to see its projects, people and partners. Click it to open its page.</p>
+<p class="map__help">Each area's projects, people and partners are hidden around it. Move your pointer over the map, or scroll past it, to reveal them, and click any of them for details.</p>
+<button class="switch" type="button" role="switch" aria-checked="false" data-showall hidden><span class="switch__track" aria-hidden="true"></span>Show all details</button>
 </div>
 <div class="map__ctrl glass">{zoom}</div>
 <div class="map__legend glass" role="group" aria-label="Open a research area">{legend}</div>

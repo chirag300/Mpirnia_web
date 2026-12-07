@@ -2,7 +2,7 @@
 
 Website of Dr. Mehrdad Pirnia, University of Waterloo. A static site: plain HTML, CSS and JavaScript, served by GitHub Pages.
 
-The home page is a live research map. Dr. Pirnia is at the centre with the five research areas around him, each with a one-line description. Hovering over an area (tapping it on a phone) unfolds its projects, people and partners; clicking opens a panel with its papers. When a cluster is too big to label every face, names show when you point at a face. The one-line descriptions are `TAG` in `scripts/build.py`. Each research area has its own page.
+The home page is a live research map. Dr. Pirnia is at the centre with the five research areas around him, each with a one-line description (`TAG` in `scripts/build.py`); these always show. Each area's projects, people and partners are laid out around it but hidden as faint dots. A soft spotlight follows the pointer and reveals whatever is under it (on a phone it sweeps down the map as you scroll), hovering an area sphere reveals all of its own, and the Show all details switch reveals everything. Anything revealed can be clicked for its details. On screens without room for every name, a face is captioned when it is nearest the spotlight or hovered.
 
 ## Editing
 

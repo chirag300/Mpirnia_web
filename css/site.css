@@ -69,6 +69,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight
 @media (min-width: 60.01rem) { .map__legend { display: none; } } /* desktop: the spheres themselves are the legend */
 .map__legend button { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 40px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-pill); background: transparent; font: 500 var(--text-sm)/1 var(--font-body); color: inherit; cursor: pointer; white-space: nowrap; }
 .map__legend button:hover, .map__legend button[aria-pressed="true"] { background: oklch(100% 0 0 / 0.6); color: var(--color-ink); }
+.switch { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; padding: 0 var(--space-md) 0 var(--space-xs); border: 0; border-radius: var(--radius-pill); background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow-soft); font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-ink); cursor: pointer; }
+.switch[hidden] { display: none; }
+.switch:hover { background: var(--color-light); }
+.switch:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.switch__track { position: relative; width: 40px; height: 24px; border-radius: var(--radius-pill); background: var(--color-rule); transition: background-color var(--dur-short) var(--ease-out); }
+.switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-light); box-shadow: var(--shadow-soft); transition: transform var(--dur-short) var(--ease-out); }
+.switch[aria-checked="true"] .switch__track { background: var(--color-ink-2); }
+.switch[aria-checked="true"] .switch__track::after { transform: translateX(16px); }
 .swatch { flex: none; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--c, var(--color-muted)); box-shadow: inset -2px -2px 3px oklch(30% 0.03 60 / 0.25), inset 2px 2px 2px oklch(100% 0 0 / 0.6); }
 .tip { position: absolute; z-index: var(--z-tooltip); max-width: 18rem; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); font-size: var(--text-sm); color: var(--color-ink-2); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
 .tip.is-on { opacity: 1; transform: none; }
