@@ -1,0 +1,726 @@
+{
+ "_note": "The journey page. 'flight' is his career path, one entry per stage, drawn as a rising line. 'moments' come from his LinkedIn posts (linkedin.com/in/mpirnia). 'trips' are talks away from Waterloo. Edit, then run python3 scripts/build.py.",
+ "flight": [
+  {
+   "phase": "Industry",
+   "years": "2005 to 2007",
+   "title": "Industrial engineer",
+   "place": "Shaw Communications, Vancouver",
+   "text": "After a degree in industrial engineering, two years improving operations at a Canadian telecom."
+  },
+  {
+   "phase": "MASc",
+   "years": "2007 to 2009",
+   "title": "MASc, Management Sciences",
+   "place": "University of Waterloo",
+   "text": "An optimization master's and a thesis on capacity pricing in electric generation expansion."
+  },
+  {
+   "phase": "PhD",
+   "years": "2010 to 2014",
+   "title": "PhD, Electrical and Computer Engineering",
+   "place": "University of Waterloo",
+   "text": "Stochastic power systems with intermittent energy, advised by Kankar Bhattacharya and Claudio Cañizares. A research stint at FERC in Washington in 2012."
+  },
+  {
+   "phase": "Markets",
+   "years": "2014 to 2015",
+   "title": "Electricity markets in practice",
+   "place": "California ISO, then GE Grid Solutions near Seattle",
+   "text": "Market specialist at the California ISO, then market optimization engineer at GE Grid Solutions."
+  },
+  {
+   "phase": "Lecturer",
+   "years": "2015 to 2024",
+   "title": "Lecturer, Management Sciences",
+   "place": "University of Waterloo",
+   "text": "Nine years teaching first-year engineers to machine learning, and building a research group in energy systems."
+  },
+  {
+   "phase": "Research",
+   "years": "2015 to now",
+   "title": "A research group across energy, logistics and AI",
+   "place": "University of Waterloo and WISA",
+   "text": "Electricity markets, power grids and microgrids, machine learning, fresh food supply chains and, since 2022, electric aviation with Paul Parker and Suzanne Kearns at WISA."
+  },
+  {
+   "phase": "Professor",
+   "years": "2024 to now",
+   "title": "Associate Professor, and Associate Director of WISA",
+   "place": "University of Waterloo",
+   "text": "Associate Professor of Management Science and Engineering since 2024, and Associate Director of WISA's environmental pillar since 2025."
+  }
+ ],
+ "moments": [
+  {
+   "date": "2026-11-19",
+   "title": "On the AI panel at the Energy Modelling Hub",
+   "place": "Carleton University, Ottawa",
+   "kind": "talk",
+   "text": "Panelist in the session on AI and the frontier of modelling: solving energy planning models faster, more safely and with more explainability.",
+   "photo": "moments/emh-2026-panel.webp",
+   "with": [
+    "Odile Noël",
+    "Tobias Augspurger",
+    "Ollie Kaiser"
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "title": "Convocation, and a new doctor",
+   "place": "University of Waterloo",
+   "kind": "people",
+   "text": "Pablo Verdugo-Rivadeneira crosses the stage after a PhD on energy management for thermo-electric airport microgrids, co-supervised with Claudio Cañizares.",
+   "photo": "moments/convocation-pablo.webp",
+   "with": [
+    "Pablo Verdugo-Rivadeneira"
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "title": "Electric flight on Cantonese TV",
+   "place": "Time Magazine TV feature",
+   "kind": "media",
+   "text": "A Chinese-language feature on Canada's first certified electric plane, and on the microgrids airports will need to support it.",
+   "photo": "moments/tv-cantonese.webp",
+   "link": "https://www.youtube.com/watch?v=iP5U4qxqbPQ"
+  },
+  {
+   "date": "2026-09-16",
+   "title": "Visiting Barcelona and Madrid",
+   "place": "UPC BarcelonaTech and Universidad Pontificia Comillas",
+   "kind": "trip",
+   "text": "Meetings with the groups of Oriol Gomis Bellmunt, Andreas Sumper and Pedro Linares, and talks on Waterloo's work in markets, optimization and machine learning.",
+   "photo": "moments/spain-talk.webp",
+   "with": [
+    "Oriol Gomis Bellmunt",
+    "Andreas Sumper",
+    "Ferran Bohigas",
+    "Pedro Linares"
+   ]
+  },
+  {
+   "date": "2026-09-15",
+   "title": "Teaching neural networks to professionals",
+   "place": "WatSPEED, University of Waterloo",
+   "kind": "teaching",
+   "text": "An eight-week, hands-on course: TensorFlow, Keras and PyTorch, transformers step by step, and SHAP and LIME to explain predictions.",
+   "photo": "moments/watspeed-nn.webp",
+   "link": "https://lnkd.in/g_d2FxhB"
+  },
+  {
+   "date": "2026-06-22",
+   "title": "Flying the e-plane over Waterloo",
+   "place": "Waterloo Wellington Flight Centre",
+   "kind": "flight",
+   "text": "A flight in the Velis Electro with pilot Aidan Albrechtas over Waterloo, Guelph and Brantford, as the public can now book electric leisure flights too.",
+   "photo": "moments/eplane-cockpit.webp",
+   "with": [
+    "Aidan Albrechtas"
+   ],
+   "link": "https://lnkd.in/g4yCERci"
+  },
+  {
+   "date": "2026-06-10",
+   "title": "The group shines at CORS 2026",
+   "place": "Kingston, Ontario",
+   "kind": "award",
+   "text": "Fei Zhang wins the CORS OR Challenge, Pablo is a finalist for the energy student paper prize, and Chirag Seth presents early failure detection for HVAC.",
+   "photo": "moments/cors-2026.webp",
+   "with": [
+    "Fei Zhang",
+    "Pablo Verdugo-Rivadeneira",
+    "Chirag Seth"
+   ]
+  },
+  {
+   "date": "2026-04-28",
+   "title": "Pablo defends his PhD",
+   "place": "University of Waterloo",
+   "kind": "people",
+   "text": "Reinforcement learning, stochastic optimization and physics-based models for airport microgrids, now a thesis.",
+   "photo": "moments/pablo-defence.webp",
+   "with": [
+    "Pablo Verdugo-Rivadeneira",
+    "Claudio Cañizares"
+   ],
+   "link": "https://lnkd.in/eCsM_sSx"
+  },
+  {
+   "date": "2026-04-15",
+   "title": "Storage in energy and reserve markets",
+   "place": "Electric Power Systems Research",
+   "kind": "paper",
+   "text": "Years of conversations with Hassan Shavandi and David Fuller, now a paper on fast- and slow-charging storage under wind uncertainty.",
+   "with": [
+    "Hassan Shavandi",
+    "David Fuller"
+   ],
+   "link": "https://www.sciencedirect.com/science/article/pii/S0378779626004025"
+  },
+  {
+   "date": "2026-03-17",
+   "title": "A supply chain for sustainable aviation fuel",
+   "place": "Computers and Industrial Engineering",
+   "kind": "paper",
+   "text": "Ali Keyvandarian's framework for siting, sizing and supplying SAF plants, funded by WISA.",
+   "photo": null,
+   "with": [
+    "Ali Keyvandarian"
+   ]
+  },
+  {
+   "date": "2025-11-24",
+   "title": "Canada approves e-planes for training",
+   "place": "Transport Canada",
+   "kind": "flight",
+   "text": "Years of WISA flight data helped clear the Velis Electro for pilot training. He credits student pilots, engineers, the flight centre and Paul Parker's vision.",
+   "photo": "moments/velis-flight.webp",
+   "with": [
+    "Paul Parker",
+    "Suzanne Kearns",
+    "Charmaine Dean"
+   ]
+  },
+  {
+   "date": "2025-07-28",
+   "title": "Generation expansion at IEEE PES GM",
+   "place": "IEEE Power and Energy Society General Meeting",
+   "kind": "paper",
+   "text": "A fully linear expansion model that groups similar generators and runs in under an hour on 20 years of Ontario data.",
+   "photo": "moments/pesgm-2025.webp",
+   "with": [
+    "Hassan Shavandi",
+    "David Fuller",
+    "Ben Fogerty"
+   ]
+  },
+  {
+   "date": "2025-06-20",
+   "title": "Phase-change storage, presented in Sorrento",
+   "place": "IREP Symposium 2025, Italy",
+   "kind": "talk",
+   "text": "An energy management system that pairs phase-change thermal storage with building models and battery degradation.",
+   "photo": "moments/irep-sorrento.webp",
+   "with": [
+    "Pablo Verdugo-Rivadeneira",
+    "Thomas Leibfried"
+   ]
+  },
+  {
+   "date": "2025-05-22",
+   "title": "Associate Director of WISA",
+   "place": "Waterloo Institute for Sustainable Aeronautics",
+   "kind": "role",
+   "text": "Named Associate Director of WISA's environmental pillar for 2025 to 2027, alongside Gülnaz Bülbül for the social pillar.",
+   "photo": "moments/wisa-director.webp",
+   "with": [
+    "Suzanne Kearns",
+    "Gülnaz Bülbül"
+   ]
+  },
+  {
+   "date": "2025-04-28",
+   "title": "AWAIR takes second place",
+   "place": "Capstone Design Symposium",
+   "kind": "award",
+   "text": "His capstone team's HVAC anomaly detection tool for Alert Labs places second among Management Engineering projects.",
+   "photo": "moments/awair-team.webp",
+   "with": [
+    "Swetaa Suresh",
+    "Vyomesh Iyengar",
+    "Inesh Jacob",
+    "André Larocque",
+    "Rodrigo Tiscareno",
+    "Lauren Yoshida"
+   ]
+  },
+  {
+   "date": "2025-03-13",
+   "title": "On CBC with Craig Norris",
+   "place": "CBC Kitchener-Waterloo",
+   "kind": "media",
+   "text": "A radio conversation about electric planes and what the flight-centre data says about pilot training and regional flights.",
+   "photo": null,
+   "with": [
+    "Craig Norris"
+   ],
+   "link": "https://lnkd.in/gz-qkMnV"
+  },
+  {
+   "date": "2025-02-26",
+   "title": "E-planes on CBC News",
+   "place": "CBC News",
+   "kind": "media",
+   "text": "A feature on battery testing, regional flights and airport microgrids, with a video interview.",
+   "photo": "moments/eplane-ramp.webp",
+   "link": "https://www.cbc.ca/news/canada/kitchener-waterloo/university-of-waterloo-eplanes-battery-testing-regional-flights-1.7483071"
+  },
+  {
+   "date": "2024-12-17",
+   "title": "Hangar microgrid at the Energy Modelling Hub",
+   "place": "Energy Modelling Hub forum",
+   "kind": "paper",
+   "text": "Solar, batteries and heat pumps at the flight centre hangar, with real cost and CO2 savings. Pablo presents the poster.",
+   "photo": "moments/emh-pablo.webp",
+   "with": [
+    "Pablo Verdugo-Rivadeneira",
+    "Claudio Cañizares"
+   ]
+  },
+  {
+   "date": "2024-12-04",
+   "title": "Case Day: how can Waterloo cut emissions?",
+   "place": "MSE 100, Pearl Sullivan Engineering IDEAs Clinic",
+   "kind": "teaching",
+   "text": "First-year students used campus electricity data and Ontario grid emissions to propose cuts toward net zero by 2050.",
+   "photo": "moments/case-day-energy.webp",
+   "with": [
+    "Chris Rennick",
+    "Mathew Thijssen",
+    "Christine Moresoli"
+   ]
+  },
+  {
+   "date": "2024-11-28",
+   "title": "Chairing the electric aviation panel",
+   "place": "WISA Summit 2024",
+   "kind": "talk",
+   "text": "Harbour Air's electric Beaver, CAE, Beta's eVTOLs, the Velis Electro and flight-school experience, on one stage.",
+   "photo": "moments/summit-2024-panel.webp",
+   "with": [
+    "Blago Hristovski",
+    "Richard Alexander",
+    "Skye Carapetyan",
+    "Madison Furgala",
+    "Robert Connors",
+    "Paul Parker",
+    "Zachary Taylor",
+    "JR Hammond"
+   ]
+  },
+  {
+   "date": "2024-11-18",
+   "title": "Dean Mary Wells, guest lecturer",
+   "place": "First-year Management Engineering",
+   "kind": "teaching",
+   "text": "A data-driven lecture on equity and inclusion in engineering, from implicit bias tests to gender ratios in physics.",
+   "photo": "moments/mary-wells-2024.webp",
+   "with": [
+    "Mary Wells"
+   ]
+  },
+  {
+   "date": "2024-09-27",
+   "title": "The Supply Chain Game",
+   "place": "MSE 100",
+   "kind": "teaching",
+   "text": "The beer game and a new supply chain activity for 1A Management Engineering, built with the IDEAs Clinic.",
+   "photo": "moments/supply-chain-game.webp",
+   "with": [
+    "Chris Rennick"
+   ]
+  },
+  {
+   "date": "2024-06-22",
+   "title": "Four talks at CORS 2024",
+   "place": "London, Ontario",
+   "kind": "talk",
+   "text": "SAF supply chains, electric plane routing, explainable neural networks for DC-OPF, and storage in reserve markets.",
+   "photo": "moments/cors-2024.webp",
+   "with": [
+    "Ali Keyvandarian",
+    "Maria Hanna",
+    "Fuat Can Beylunioglu"
+   ]
+  },
+  {
+   "date": "2024-04-09",
+   "title": "Talks in Santiago",
+   "place": "CIGRE Chile, University of Chile, Universidad Adolfo Ibáñez",
+   "kind": "trip",
+   "text": "Transmission planning in Canada at CIGRE Chile, meetings with Chile's system operator and energy ministry, and a talk on explainable neural networks.",
+   "photo": "moments/chile-group.webp",
+   "with": [
+    "Ricardo Alvarez",
+    "Angela Flores Quiroz",
+    "Rodrigo Palma",
+    "Daniel Olivares"
+   ]
+  },
+  {
+   "date": "2024-02-19",
+   "title": "Claudia wins at IISE Canada",
+   "place": "Polytechnique Montréal",
+   "kind": "award",
+   "text": "First place in the technical paper competition for e-planes and high-speed rail in the Montreal to Windsor corridor.",
+   "photo": "people/claudia-de-fazio.webp",
+   "with": [
+    "Claudia De Fazio",
+    "Daniel Scott"
+   ]
+  },
+  {
+   "date": "2023-12-06",
+   "title": "Remote microgrids at the WISE AGM",
+   "place": "Waterloo Institute for Sustainable Energy",
+   "kind": "talk",
+   "text": "Hydrogen, batteries and renewables as a way to retire diesel generators in remote communities.",
+   "photo": "moments/wise-agm.webp",
+   "with": [
+    "Claudio Cañizares",
+    "Gabriel Vera"
+   ]
+  },
+  {
+   "date": "2023-11-17",
+   "title": "Design day for a greener campus",
+   "place": "Management Engineering, with the Sustainability Office",
+   "kind": "teaching",
+   "text": "A day-long design event on energy, fleet, commuting, waste, food systems and embodied carbon.",
+   "photo": "moments/design-day.webp",
+   "with": [
+    "Mathew Thijssen",
+    "Patricia Huynh"
+   ]
+  },
+  {
+   "date": "2023-11-07",
+   "title": "The whole group at the WISA Summit",
+   "place": "WISA Summit 2023",
+   "kind": "people",
+   "text": "Posters on e-plane data, airport microgrids and regional routes from undergraduates, PhDs and postdocs.",
+   "photo": "moments/summit-2023.webp",
+   "with": [
+    "Carter Ibach",
+    "Claudia De Fazio",
+    "Fuat Can Beylunioglu",
+    "Pablo Verdugo-Rivadeneira",
+    "Carlos Ceja",
+    "Shahab Pirnia",
+    "Ali Keyvandarian",
+    "Maria Hanna"
+   ]
+  },
+  {
+   "date": "2022-11-17",
+   "title": "COVID-19 and Ontario's grid",
+   "place": "The Electricity Journal",
+   "kind": "paper",
+   "text": "Load, emissions and generation through each stage of the pandemic, and how to prepare for the next shock."
+  },
+  {
+   "date": "2022-02-01",
+   "title": "Organizing energy at CORS/INFORMS",
+   "place": "Vancouver",
+   "kind": "talk",
+   "text": "Organizer of the Energy, Natural Resources and the Environment cluster at the 2022 CORS/INFORMS International Conference."
+  },
+  {
+   "date": "2019-08-01",
+   "title": "Pricing under non-convexities",
+   "place": "Applied Energy",
+   "kind": "paper",
+   "text": "A new way to approximate near-equilibrium electricity prices by minimizing generators' opportunity cost.",
+   "link": "https://arxiv.org/abs/1809.09734"
+  }
+ ],
+ "trips": [
+  {
+   "to": "YOW",
+   "city": "Ottawa",
+   "year": 2026,
+   "event": "Energy Modelling Hub Forum",
+   "role": "Panelist"
+  },
+  {
+   "to": "BCN",
+   "city": "Barcelona",
+   "year": 2026,
+   "event": "UPC BarcelonaTech",
+   "role": "Visiting"
+  },
+  {
+   "to": "MAD",
+   "city": "Madrid",
+   "year": 2026,
+   "event": "Universidad Pontificia Comillas",
+   "role": "Visiting"
+  },
+  {
+   "to": "YGK",
+   "city": "Kingston",
+   "year": 2026,
+   "event": "CORS 2026",
+   "role": "Group lead"
+  },
+  {
+   "to": "SFO",
+   "city": "Stanford",
+   "year": 2025,
+   "event": "AI and DX Electric Power Summit",
+   "role": "Speaker"
+  },
+  {
+   "to": "NAP",
+   "city": "Sorrento",
+   "year": 2025,
+   "event": "IREP Symposium",
+   "role": "Speaker"
+  },
+  {
+   "to": "SCL",
+   "city": "Santiago",
+   "year": 2024,
+   "event": "CIGRE Chile",
+   "role": "Speaker"
+  },
+  {
+   "to": "CPH",
+   "city": "Copenhagen",
+   "year": 2024,
+   "event": "European Conference on Operational Research",
+   "role": "Speaker"
+  },
+  {
+   "to": "YUL",
+   "city": "Montreal",
+   "year": 2024,
+   "event": "International Symposium on Mathematical Programming",
+   "role": "Speaker"
+  },
+  {
+   "to": "MCO",
+   "city": "Orlando",
+   "year": 2024,
+   "event": "IISE Annual Conference",
+   "role": "Speaker"
+  },
+  {
+   "to": "YXU",
+   "city": "London, ON",
+   "year": 2024,
+   "event": "CORS 2024",
+   "role": "Speaker"
+  },
+  {
+   "to": "DCA",
+   "city": "Washington",
+   "year": 2023,
+   "event": "AAAI Conference on Artificial Intelligence",
+   "role": "Speaker"
+  },
+  {
+   "to": "YVR",
+   "city": "Vancouver",
+   "year": 2022,
+   "event": "CORS/INFORMS International Conference",
+   "role": "Cluster organizer"
+  },
+  {
+   "to": "OPO",
+   "city": "Porto",
+   "year": 2022,
+   "event": "Power Systems Computation Conference",
+   "role": "Speaker"
+  },
+  {
+   "to": "YYC",
+   "city": "Banff",
+   "year": 2022,
+   "event": "Bulk Power Systems Dynamics and Control Symposium",
+   "role": "Speaker"
+  },
+  {
+   "to": "IND",
+   "city": "Indianapolis",
+   "year": 2022,
+   "event": "INFORMS Annual Meeting",
+   "role": "Speaker"
+  }
+ ],
+ "met": [
+  [
+   "Paul Parker",
+   "WISA, e-plane research lead"
+  ],
+  [
+   "Suzanne Kearns",
+   "Founding director, WISA"
+  ],
+  [
+   "Claudio Cañizares",
+   "PhD advisor, co-supervisor"
+  ],
+  [
+   "Kankar Bhattacharya",
+   "PhD advisor"
+  ],
+  [
+   "David Fuller",
+   "Markets co-author"
+  ],
+  [
+   "Hassan Shavandi",
+   "Markets co-author"
+  ],
+  [
+   "Daniel Scott",
+   "Tourism and rail co-supervisor"
+  ],
+  [
+   "Mehrdad Kazerani",
+   "Co-supervisor"
+  ],
+  [
+   "Mary Wells",
+   "Dean of Engineering, guest lecturer"
+  ],
+  [
+   "Charmaine Dean",
+   "Vice-President, Research"
+  ],
+  [
+   "Craig Norris",
+   "CBC Kitchener-Waterloo"
+  ],
+  [
+   "Oriol Gomis Bellmunt",
+   "UPC BarcelonaTech"
+  ],
+  [
+   "Andreas Sumper",
+   "UPC BarcelonaTech"
+  ],
+  [
+   "Pedro Linares",
+   "Universidad Pontificia Comillas"
+  ],
+  [
+   "Ricardo Alvarez",
+   "Universidad Técnica Federico Santa María"
+  ],
+  [
+   "Rodrigo Palma",
+   "University of Chile"
+  ],
+  [
+   "Angela Flores Quiroz",
+   "University of Chile"
+  ],
+  [
+   "Daniel Olivares",
+   "Universidad Adolfo Ibáñez"
+  ],
+  [
+   "Blago Hristovski",
+   "Harbour Air"
+  ],
+  [
+   "Richard Alexander",
+   "CAE"
+  ],
+  [
+   "Skye Carapetyan",
+   "Beta Technologies"
+  ],
+  [
+   "Madison Furgala",
+   "Pipistrel"
+  ],
+  [
+   "JR Hammond",
+   "Canadian Advanced Air Mobility"
+  ],
+  [
+   "Robert Connors",
+   "Waterloo Wellington Flight Centre"
+  ],
+  [
+   "Odile Noël",
+   "The Transition Accelerator"
+  ],
+  [
+   "Tobias Augspurger",
+   "Open Energy Transition"
+  ],
+  [
+   "Ollie Kaiser",
+   "Smart Prosperity Institute"
+  ],
+  [
+   "Thomas Leibfried",
+   "KIT"
+  ],
+  [
+   "Ahmed Saif",
+   "Dalhousie, INCOM 2027 co-organizer"
+  ],
+  [
+   "Hamid Afshari",
+   "Dalhousie, INCOM 2027 co-organizer"
+  ],
+  [
+   "Samira Keivanpour",
+   "INCOM 2027 co-organizer"
+  ],
+  [
+   "Chris Rennick",
+   "Engineering IDEAs Clinic"
+  ],
+  [
+   "Mathew Thijssen",
+   "UW Sustainability Office"
+  ],
+  [
+   "Amy Tai",
+   "Alumna, guest speaker"
+  ],
+  [
+   "Aidan Albrechtas",
+   "E-plane pilot"
+  ]
+ ],
+ "media": [
+  [
+   "Electric flight feature, in Cantonese",
+   "Time Magazine TV, Oct 2026",
+   "https://www.youtube.com/watch?v=iP5U4qxqbPQ"
+  ],
+  [
+   "Electric leisure flights over Waterloo",
+   "CTV News, 2026",
+   "https://lnkd.in/g4yCERci"
+  ],
+  [
+   "Electric planes approved for Canadian pilot training",
+   "Waterloo News, Nov 2025",
+   "https://uwaterloo.ca/news/electric-planes-approved-canadian-pilot-training"
+  ],
+  [
+   "Electric planes approved for Canadian pilot training",
+   "myScience, Nov 2025",
+   "https://www.myscience.ca/news/wire/electric_planes_approved_for_canadian_pilot_training-2025-waterloo"
+  ],
+  [
+   "Electric planes, on The Morning Edition",
+   "CBC Radio, Mar 2025",
+   "https://lnkd.in/gz-qkMnV"
+  ],
+  [
+   "WISA helps electric planes take off",
+   "Waterloo News, Feb 2025",
+   "https://uwaterloo.ca/news/wisa-helps-electric-planes-take"
+  ],
+  [
+   "E-planes closer to being part of air travel's future",
+   "CBC News, 2025",
+   "https://www.cbc.ca/news/canada/kitchener-waterloo/university-of-waterloo-eplanes-battery-testing-regional-flights-1.7483071"
+  ],
+  [
+   "WISA Talks: data analytics and optimization",
+   "YouTube, 2022",
+   "https://www.youtube.com/watch?v=9twIP_7UhtY"
+  ]
+ ]
+}

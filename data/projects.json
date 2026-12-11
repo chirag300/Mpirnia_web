@@ -1,0 +1,686 @@
+{
+ "_note": "One entry per project page (projects/<slug>.html). 'pubs' is a regular expression matched against publication titles. 'people' are ids from people.json. Photos are paths under img/. Edit, then run python3 scripts/build.py.",
+ "projects": [
+  {
+   "slug": "markets-storage",
+   "code": "MK",
+   "title": "Fair prices for a messy market",
+   "area": "energy",
+   "status": "Active",
+   "years": "2009 to now",
+   "line": "Pricing, storage and expansion planning for electricity markets where the math stops being convex.",
+   "hero": "moments/pesgm-2025.webp",
+   "question": "How do you set fair electricity prices when unit commitment makes the market non-convex, and where does storage fit?",
+   "approach": [
+    "Opportunity-cost and near-equilibrium models for prices under non-convexities.",
+    "Chance-constrained storage in energy and reserve markets with uncertain wind.",
+    "Expansion plans that keep generators' ramping limits, and inverse optimization of market-clearing auctions."
+   ],
+   "finding": "A fully linear expansion model that groups similar generators runs in under an hour on 20 years of Ontario data.",
+   "quote": "",
+   "facts": [
+    [
+     "20 yrs",
+     "of Ontario data in one linear model"
+    ],
+    [
+     "1st",
+     "CORS 2026 OR Challenge, Fei Zhang"
+    ]
+   ],
+   "diagram": "merit",
+   "photos": [
+    [
+     "moments/pesgm-2025.webp",
+     "Ben Fogerty with the generation expansion poster at IEEE PES GM 2025"
+    ],
+    [
+     "moments/cors-2026.webp",
+     "Group members with the CORS 2026 OR Challenge award"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "hassan",
+    "fei",
+    "rafiee",
+    "menna",
+    "mateo",
+    "paulchen",
+    "benjamin"
+   ],
+   "partners": [
+    "Dr. David Fuller",
+    "NRStor",
+    "Dr. Michael Pavlin"
+   ],
+   "pubs": "market|pric|equilibri|reserve|expansion|Powerwall|tariff|Covid",
+   "links": [
+    [
+     "New paper: chance constrained storage in energy and reserve markets",
+     "Electric Power Systems Research, 2026",
+     "https://www.sciencedirect.com/science/article/pii/S0378779626004025"
+    ]
+   ]
+  },
+  {
+   "slug": "remote-microgrids",
+   "code": "RM",
+   "title": "Off diesel in northern communities",
+   "area": "energy",
+   "status": "Published",
+   "years": "2018 to 2023",
+   "line": "Planning and running networks of microgrids so remote communities can retire their diesel generators.",
+   "hero": "moments/wise-agm.webp",
+   "question": "Can renewables, batteries and hydrogen replace diesel in Canada's remote communities?",
+   "approach": [
+    "Two-stage stochastic planning with geographic information to decide where microgrids go.",
+    "Affine arithmetic and privacy-preserving energy management for microgrids that share resources.",
+    "Hydrogen storage weighed against batteries and gas generation."
+   ],
+   "finding": "Hydrogen storage alongside batteries and renewables was studied as a way to eliminate diesel generators in these communities, presented at the WISE annual general meeting.",
+   "quote": "",
+   "facts": [
+    [
+     "2",
+     "PhDs co-supervised with Dr. Claudio Cañizares"
+    ],
+    [
+     "2021",
+     "Energy Modelling Initiative report"
+    ]
+   ],
+   "diagram": "grid",
+   "photos": [
+    [
+     "moments/wise-agm.webp",
+     "Presenting remote-community microgrids at the WISE annual general meeting"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "enrique",
+    "carlos"
+   ],
+   "partners": [
+    "Dr. Claudio Cañizares",
+    "WISE",
+    "Energy Modelling Initiative"
+   ],
+   "pubs": "multi-microgrid|remote communit|northern communities|cooperative multiple microgrids|microgrid dispatch",
+   "links": [
+    [
+     "Electrification of Canadian northern communities, using low emission microgrids",
+     "Energy Modelling Initiative, 2021",
+     "https://emi-ime.ca/wp-content/uploads/2021/04/EMI-2020-Pirnia_report.pdf"
+    ]
+   ]
+  },
+  {
+   "slug": "airport-microgrids",
+   "code": "AM",
+   "title": "Microgrids that charge e-planes",
+   "area": "energy",
+   "status": "Active",
+   "years": "2022 to now",
+   "line": "Hangars that make, store and share their own heat and power, and charge the planes parked inside.",
+   "hero": "moments/emh-pablo.webp",
+   "question": "What does an airport need on the ground to charge electric planes cleanly and cheaply?",
+   "approach": [
+    "A multi-zone model of the Waterloo Wellington Flight Centre hangar, with solar panels, batteries and heat pumps.",
+    "Phase-change thermal storage with model predictive control for comfort and cost.",
+    "Physics-based reinforcement learning that keeps every decision inside the system's limits."
+   ],
+   "finding": "The hangar microgrid showed significant operating-cost savings and lower CO2 emissions, in work published in Applied Energy.",
+   "quote": "",
+   "facts": [
+    [
+     "PhD",
+     "Pablo Verdugo-Rivadeneira, defended April 2026"
+    ],
+    [
+     "Finalist",
+     "CORS 2026 energy student paper competition"
+    ]
+   ],
+   "diagram": "microgrid",
+   "photos": [
+    [
+     "moments/emh-pablo.webp",
+     "Dr. Pirnia with Pablo Verdugo-Rivadeneira at the Energy Modelling Hub forum"
+    ],
+    [
+     "moments/irep-sorrento.webp",
+     "Presenting at IREP 2025 in Sorrento, Italy"
+    ],
+    [
+     "moments/pablo-defence.webp",
+     "Pablo's PhD defence, with Dr. Claudio Cañizares"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "pablo",
+    "joshua",
+    "hongyi"
+   ],
+   "partners": [
+    "Dr. Claudio Cañizares",
+    "Dr. Thomas Leibfried",
+    "Waterloo Wellington Flight Centre",
+    "WISE"
+   ],
+   "pubs": "airport|hangar|thermo-?electric|phase-change",
+   "links": [
+    [
+     "Pablo Verdugo-Rivadeneira's PhD thesis",
+     "UWSpace, 2026",
+     "https://lnkd.in/eCsM_sSx"
+    ]
+   ]
+  },
+  {
+   "slug": "neural-solvers",
+   "code": "NN",
+   "title": "Neural networks that respect the grid",
+   "area": "ml",
+   "status": "Active",
+   "years": "2019 to now",
+   "line": "Networks that solve power-flow and quadratic programs fast, obey the grid's limits and show their reasoning.",
+   "hero": "moments/emh-2026-panel.webp",
+   "question": "Can a neural network solve the grid's optimization problems fast, and still show its work?",
+   "approach": [
+    "Constraint-guided deep networks and robust training for AC and DC optimal power flow.",
+    "Networks that recover closed-form solutions to quadratic programs, with global guarantees.",
+    "Training data generated without running a solver for every sample."
+   ],
+   "finding": "Explainable neural solvers for power flow have been presented at AAAI, CORS, Stanford and in Chile, and the partially supervised network for quadratic programs is now in Computers and Operations Research.",
+   "quote": "",
+   "facts": [
+    [
+     "AAAI",
+     "2023 paper on robust training"
+    ],
+    [
+     "2026",
+     "Computers and Operations Research"
+    ]
+   ],
+   "diagram": "nn",
+   "photos": [
+    [
+     "moments/chile-talk.webp",
+     "Dr. Pirnia speaking in Santiago"
+    ],
+    [
+     "moments/emh-2026-panel.webp",
+     "Energy Modelling Hub panel on AI and modelling"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "fuat",
+    "lotfi",
+    "maxwell",
+    "benjamin",
+    "jasmin"
+   ],
+   "partners": [
+    "Dr. Robert Duimering",
+    "Energy Modelling Hub"
+   ],
+   "pubs": "neural|AC-optimal|DC-OPF|solver-free|multiparametric",
+   "links": []
+  },
+  {
+   "slug": "hvac-faults",
+   "code": "HV",
+   "title": "Catching heat-pump faults early",
+   "area": "ml",
+   "status": "Active",
+   "years": "2024 to now",
+   "line": "Learning from Alert Labs sensor data to spot HVAC and heat-pump failures before they get expensive.",
+   "hero": "moments/awair-team.webp",
+   "question": "Can a heat pump tell us it is failing, before it breaks?",
+   "approach": [
+    "IoT data from Alert Labs units, cleaned into fault and normal histories.",
+    "Anomaly detection paired with supervised learning, then a diagnostic dashboard.",
+    "A hybrid learning framework for early failure detection, Chirag Seth's PhD work."
+   ],
+   "finding": "Two capstone teams built working fault-detection tools with Alert Labs, and AWAIR took second place at the 2025 Capstone Design Symposium.",
+   "quote": "",
+   "facts": [
+    [
+     "2nd",
+     "2025 Management Engineering Capstone Design Symposium"
+    ],
+    [
+     "CORS",
+     "2026 talk on early failure detection"
+    ]
+   ],
+   "diagram": "anomaly",
+   "photos": [
+    [
+     "moments/awair-team.webp",
+     "The AWAIR capstone team with Dr. Pirnia at the symposium"
+    ],
+    [
+     "moments/awair-poster.webp",
+     "The AWAIR poster: HVAC anomaly detection and predictive maintenance"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "chirag"
+   ],
+   "partners": [
+    "Alert Labs"
+   ],
+   "pubs": "HVAC|heat pump",
+   "links": []
+  },
+  {
+   "slug": "fresh-food",
+   "code": "FF",
+   "title": "Keeping fresh produce fresh",
+   "area": "supply",
+   "status": "Completed",
+   "years": "2022 to 2025",
+   "line": "IoT sensors, adaptive optimization and reinforcement learning for supply chains that carry food before it spoils.",
+   "hero": "moments/ff-edmonton.webp",
+   "question": "When sensors show a shipment of produce ripening faster than planned, how should the supply chain change its plan?",
+   "approach": [
+    "IoT sensors follow temperature and quality along the chain, from the farm to the store.",
+    "Multi-stage adaptive optimization updates routes and stock as each new reading arrives.",
+    "Reinforcement learning (deep Q-learning) learns dispatch decisions in a simulated produce chain."
+   ],
+   "finding": "An adaptive framework that re-plans a fresh produce supply chain from live sensor data instead of holding to a plan fixed at dispatch, published in Annals of Operations Research in 2025.",
+   "quote": "",
+   "facts": [
+    [
+     "2025",
+     "Annals of Operations Research paper"
+    ],
+    [
+     "3",
+     "talks: McMaster 2024, Edmonton and Seoul 2025"
+    ],
+    [
+     "MASc",
+     "thesis by Chirag Seth, 2025"
+    ]
+   ],
+   "diagram": "fresh",
+   "photos": [
+    [
+     "moments/ff-edmonton.webp",
+     "Chirag Seth presenting the IoT framework for fresh food supply chains at CORS 2025, Edmonton"
+    ],
+    [
+     "moments/ff-mcmaster.webp",
+     "At the Smart Freight Centre symposium, McMaster University, 2024"
+    ],
+    [
+     "moments/ff-seoul.webp",
+     "Chirag Seth presenting reinforcement learning for fresh produce at TSL 2025, Seoul"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "chirag",
+    "alik",
+    "srinjoy"
+   ],
+   "partners": [
+    "Dr. James Bookbinder, University of Waterloo",
+    "Smart Freight Centre"
+   ],
+   "pubs": "fresh produce",
+   "links": [
+    [
+     "Intelligent IoT based supply chain for fresh produce",
+     "MASc thesis, Chirag Seth, UWSpace 2025",
+     "https://uwspace.uwaterloo.ca/items/534edd7a-e299-4cc0-86b4-7050b2982bed"
+    ],
+    [
+     "Related preprint",
+     "arXiv 2511.05920",
+     "https://arxiv.org/abs/2511.05920"
+    ],
+    [
+     "Simulation code",
+     "GitHub",
+     "https://github.com/chirag300/Simulation_IOT_Fresh_Produce"
+    ]
+   ]
+  },
+  {
+   "slug": "aviation-fuel",
+   "code": "SF",
+   "title": "Fuel for the planes batteries can't carry",
+   "area": "supply",
+   "status": "Published",
+   "years": "2023 to 2025",
+   "line": "Supply chains for sustainable aviation fuel that stay sound when costs and feedstocks shift.",
+   "hero": "scenes/airport-infrastructure.webp",
+   "question": "Where should sustainable aviation fuel be made, from what, and how should it reach airports?",
+   "approach": [
+    "Feedstock availability mapped across regions, with several production pathways.",
+    "Plant siting and sizing, with transport of both feedstock and finished fuel.",
+    "Cost and life-cycle emissions under different policy scenarios, robust to uncertainty."
+   ],
+   "finding": "Policy levers and the local feedstock landscape reshape the best supply chain, which gives planners and industry concrete choices.",
+   "quote": "",
+   "facts": [
+    [
+     "2025",
+     "Computers and Industrial Engineering"
+    ],
+    [
+     "WISA",
+     "funded the project"
+    ]
+   ],
+   "diagram": "supply",
+   "photos": [
+    [
+     "moments/cors-2024.webp",
+     "Ali Keyvandarian and colleagues at CORS 2024"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "alik"
+   ],
+   "partners": [
+    "Waterloo Institute for Sustainable Aeronautics"
+   ],
+   "pubs": "aviation fuel",
+   "links": []
+  },
+  {
+   "slug": "electric-plane",
+   "code": "EP",
+   "title": "Flying the Velis Electro",
+   "area": "aviation",
+   "status": "Active",
+   "years": "2022 to now",
+   "line": "Canada's first certified electric trainer, flown, logged and studied in Canadian weather.",
+   "hero": "scenes/velis-in-air.webp",
+   "question": "How does an electric plane hold up in real pilot training, through a Canadian spring, summer and fall?",
+   "approach": [
+    "Battery and flight readings logged every tenth of a second at the Waterloo Wellington Flight Centre.",
+    "Machine learning labels every stretch of a flight: taxi, take-off, climb, cruise, descent and landing.",
+    "Battery health followed across seasons, idle spells and heavy weeks."
+   ],
+   "finding": "Battery degradation can be severe during long idle spells, while heavier use does not necessarily mean more wear.",
+   "quote": "The use of e-planes would enable Canada to expand its internationally competitive pilot-training industry without increasing emissions.",
+   "facts": [
+    [
+     "300+",
+     "pilot-training flights logged"
+    ],
+    [
+     "0.1 s",
+     "between battery readings"
+    ],
+    [
+     "10,000 ft",
+     "of steady power, no overheating"
+    ],
+    [
+     "11 Jul 2025",
+     "Transport Canada approves e-planes for pilot training"
+    ]
+   ],
+   "diagram": "flight",
+   "photos": [
+    [
+     "moments/eplane-cockpit.webp",
+     "Dr. Pirnia and pilot Aidan Albrechtas in the Velis Electro cockpit"
+    ],
+    [
+     "moments/eplane-sky.webp",
+     "Farmland and river below the e-plane near Waterloo"
+    ],
+    [
+     "scenes/velis-students.webp",
+     "Students in the cockpit of the Velis Electro"
+    ],
+    [
+     "moments/eplane-panel.webp",
+     "The Velis Electro instrument panel in flight"
+    ],
+    [
+     "scenes/velis-parker.webp",
+     "Dr. Paul Parker beside the Velis Electro"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "parker",
+    "kearns",
+    "sharon",
+    "roshan",
+    "nathan",
+    "davidlu",
+    "elika",
+    "nancy"
+   ],
+   "partners": [
+    "Waterloo Institute for Sustainable Aeronautics",
+    "Waterloo Wellington Flight Centre",
+    "Sealand Aviation",
+    "Pipistrel",
+    "Transport Canada",
+    "FedDev Ontario"
+   ],
+   "pubs": "flight stages|pilot training",
+   "links": [
+    [
+     "WISA helps electric planes take off",
+     "Waterloo News, Feb 2025",
+     "https://uwaterloo.ca/news/wisa-helps-electric-planes-take"
+    ],
+    [
+     "Electric planes approved for Canadian pilot training",
+     "Waterloo News, Nov 2025",
+     "https://uwaterloo.ca/news/electric-planes-approved-canadian-pilot-training"
+    ],
+    [
+     "E-planes closer to being part of air travel's future",
+     "CBC News, 2025",
+     "https://www.cbc.ca/news/canada/kitchener-waterloo/university-of-waterloo-eplanes-battery-testing-regional-flights-1.7483071"
+    ],
+    [
+     "Electric plane performance in 2024",
+     "WISA blog, Parker and Pham",
+     "https://uwaterloo.ca/sustainable-aeronautics/blog/electric-plane-performance-2024-how-many-hours-can-flight"
+    ],
+    [
+     "Cutting carbon in flight training: can electric planes offer a 90% reduction?",
+     "WISA blog, Parker, Kearns, Pirnia and Song",
+     "https://uwaterloo.ca/sustainable-aeronautics/blog/cutting-carbon-flight-training-can-electric-planes-offer-90"
+    ],
+    [
+     "Celebrating 5 years of electric aviation",
+     "WISA blog, June 2025",
+     "https://uwaterloo.ca/sustainable-aeronautics/blog/celebrating-5-years-electric-aviation-now-available-canada"
+    ],
+    [
+     "International e-plane flight to Vancouver: Beta's ALIA visit",
+     "WISA blog, 2025",
+     "https://uwaterloo.ca/sustainable-aeronautics/blog/international-e-plane-flight-vancouver-betas-alia-visit"
+    ],
+    [
+     "Why fly electric? Stakeholder perceptions of e-planes",
+     "International Journal of Sustainable Aviation, 2022",
+     "https://doi.org/10.1504/IJSA.2022.10050619"
+    ],
+    [
+     "Flight school perceptions of electric planes for training",
+     "Edwards and Parker, 2022",
+     "https://publications.waset.org/10012393/pdf"
+    ]
+   ]
+  },
+  {
+   "slug": "regional-routes",
+   "code": "RR",
+   "title": "Electric routes for Canadian skies",
+   "area": "aviation",
+   "status": "Active",
+   "years": "2023 to now",
+   "line": "Which short regional flights electric aircraft can take over, with which fleet, under which policies.",
+   "hero": "scenes/regional-integration-flight.webp",
+   "question": "Which Canadian routes could electric aircraft fly today, and what would it save?",
+   "approach": [
+    "Route networks and fleet assignment for domestic flights within battery range.",
+    "Electric planes and high-speed rail working together in the Montreal to Windsor corridor.",
+    "Emissions and costs under different policy outlooks, and electric flights for tourism."
+   ],
+   "finding": "Claudia De Fazio's study of e-planes and high-speed rail in the Montreal, Toronto and Windsor corridor won first place in the technical paper competition at the IISE Canadian Conference 2024.",
+   "quote": "E-planes could be used for shorter flights between regional airports and provide services to remote Canadian communities.",
+   "facts": [
+    [
+     "1st",
+     "IISE Canadian Conference 2024 paper competition"
+    ],
+    [
+     "2026",
+     "IEEE ITEC paper on deploying electric aircraft"
+    ]
+   ],
+   "diagram": "routes",
+   "photos": [
+    [
+     "moments/summit-2023-posters.webp",
+     "A group member with the electric planes poster at the WISA Summit"
+    ],
+    [
+     "moments/cors-2024.webp",
+     "Group members at CORS 2024 in London, Ontario"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "elham",
+    "maria",
+    "shahab",
+    "claudia",
+    "carter",
+    "bennie",
+    "joshua"
+   ],
+   "partners": [
+    "Waterloo Institute for Sustainable Aeronautics",
+    "Dr. Daniel Scott",
+    "Dr. Claudio Cañizares"
+   ],
+   "pubs": "domestic flights|routing and fleet|high speed rail|policy outlooks",
+   "links": [
+    [
+     "Management engineering students win big at national IISE competition",
+     "Management Science and Engineering news",
+     "https://lnkd.in/eZzZuuCB"
+    ]
+   ]
+  },
+  {
+   "slug": "capstone",
+   "code": "CS",
+   "title": "Capstone design studio",
+   "area": "teaching",
+   "status": "Yearly",
+   "years": "2024 to now",
+   "line": "Final-year Management Engineering teams building real tools with Alert Labs, WISA and the flight centre.",
+   "hero": "moments/capstone-symposium.webp",
+   "question": "What can a final-year team build in eight months when the data and the client are real?",
+   "approach": [
+    "Each team takes a live problem from an industry partner.",
+    "They build, test and hand over a working tool with a final design report.",
+    "Dr. Pirnia advises on the modelling, from anomaly detection to battery health."
+   ],
+   "finding": "Group 18's latent state-of-health estimate removes implausible swings in the raw battery readings of the e-plane.",
+   "quote": "",
+   "facts": [
+    [
+     "4",
+     "teams with final reports"
+    ],
+    [
+     "2nd",
+     "AWAIR, Capstone Design Symposium 2025"
+    ]
+   ],
+   "diagram": "soh",
+   "photos": [
+    [
+     "moments/capstone-symposium.webp",
+     "A capstone team at their booth at the design symposium"
+    ],
+    [
+     "moments/awair-team.webp",
+     "The AWAIR team, second place"
+    ]
+   ],
+   "people": [
+    "pirnia",
+    "benjamin",
+    "sharon"
+   ],
+   "partners": [
+    "Alert Labs",
+    "Pipistrel",
+    "Transport Canada",
+    "WISA",
+    "Waterloo Wellington Flight Centre"
+   ],
+   "pubs": "^$",
+   "links": []
+  }
+ ],
+ "capstone_teams": [
+  [
+   "Anomalyze",
+   "William Girdwood, John Greenough, Ella Kennedy, Manjary Muruganandan, Kiranjit Nagra",
+   "A hybrid fault-detection and decision-support system for Alert Labs HVAC units: anomaly detection, supervised learning and a diagnostic dashboard.",
+   "anomalyze-team9-final-design-review-report.pdf",
+   ""
+  ],
+  [
+   "AWAIR",
+   "Vyomesh Iyengar, Inesh Jacob, Andre Larocque, Swetaa Suresh, Rodrigo Tiscareno, Lauren Yoshida",
+   "Remote detection of HVAC abnormalities for Alert Labs, with predictive maintenance and a technician interface built on IoT data.",
+   "awair-team2-fdr-report.pdf",
+   ""
+  ],
+  [
+   "ElectriFly",
+   "Meenakshi Andoorveedu, Vikram Bhatt, Nayeema Nonta, Peter Twarecki, Joanna Yang",
+   "Battery data preparation, visualization and management for electric planes, with Pipistrel, Transport Canada, WISA and WWFC as stakeholders.",
+   "team-electrifly-msci-402-fdr-1.pdf",
+   "https://electrifly.uwaterloo.ca"
+  ],
+  [
+   "Group 18",
+   "Ben Fogerty, Chintan Desai, Shailleze Mahenrenathan, Sher Verma, Sneh Shah",
+   "A battery-health decision-support system for electric aircraft: event-level records, a condition-aware latent state of health and short-term degradation forecasts.",
+   "group18-final-design-report.pdf",
+   ""
+  ]
+ ],
+ "other": [
+  [
+   "Hydrogen systems",
+   "Socio-techno-economic analysis of hydrogen for homes and fuel-cell truck fleets, with Aamer Akhand and Dr. XiaYu Wu.",
+   "aamer"
+  ],
+  [
+   "Multimodal transportation",
+   "Bilevel programming for multimodal transportation systems, with Marzieh Mozafari.",
+   "marzieh"
+  ]
+ ]
+}
