@@ -1,50 +1,50 @@
 {
- "_note": "The journey page. 'flight' is his career drawn as a flight profile, from taxi to a new cruising altitude. 'moments' come from his LinkedIn posts (linkedin.com/in/mpirnia). 'trips' are talks away from Waterloo, printed as boarding passes from YKF, the Region of Waterloo airport where the e-plane flies. Edit, then run python3 scripts/build.py.",
+ "_note": "The journey page. 'flight' is his career path, one entry per stage, drawn as a rising line. 'moments' come from his LinkedIn posts (linkedin.com/in/mpirnia). 'trips' are talks away from Waterloo. Edit, then run python3 scripts/build.py.",
  "flight": [
   {
-   "phase": "Taxi",
+   "phase": "Industry",
    "years": "2005 to 2007",
    "title": "Industrial engineer",
    "place": "Shaw Communications, Vancouver",
    "text": "After a degree in industrial engineering, two years improving operations at a Canadian telecom."
   },
   {
-   "phase": "Take-off",
+   "phase": "MASc",
    "years": "2007 to 2009",
    "title": "MASc, Management Sciences",
    "place": "University of Waterloo",
    "text": "An optimization master's and a thesis on capacity pricing in electric generation expansion."
   },
   {
-   "phase": "Climb",
+   "phase": "PhD",
    "years": "2010 to 2014",
    "title": "PhD, Electrical and Computer Engineering",
    "place": "University of Waterloo",
    "text": "Stochastic power systems with intermittent energy, advised by Kankar Bhattacharya and Claudio Cañizares. A research stint at FERC in Washington in 2012."
   },
   {
-   "phase": "Cruise",
+   "phase": "Markets",
    "years": "2014 to 2015",
    "title": "Electricity markets in practice",
    "place": "California ISO, then GE Grid Solutions near Seattle",
    "text": "Market specialist at the California ISO, then market optimization engineer at GE Grid Solutions."
   },
   {
-   "phase": "Cruise",
+   "phase": "Lecturer",
    "years": "2015 to 2024",
    "title": "Lecturer, Management Sciences",
    "place": "University of Waterloo",
    "text": "Nine years teaching first-year engineers to machine learning, and building a research group in energy systems."
   },
   {
-   "phase": "Step climb",
-   "years": "2022 to now",
-   "title": "Electric aviation",
-   "place": "WISA and the Waterloo Wellington Flight Centre",
-   "text": "With Paul Parker and Suzanne Kearns, evaluating Canada's first certified electric plane, which Transport Canada approved for pilot training in July 2025."
+   "phase": "Research",
+   "years": "2015 to now",
+   "title": "A research group across energy, logistics and AI",
+   "place": "University of Waterloo and WISA",
+   "text": "Electricity markets, power grids and microgrids, machine learning, fresh food supply chains and, since 2022, electric aviation with Paul Parker and Suzanne Kearns at WISA."
   },
   {
-   "phase": "New altitude",
+   "phase": "Professor",
    "years": "2024 to now",
    "title": "Associate Professor, and Associate Director of WISA",
    "place": "University of Waterloo",

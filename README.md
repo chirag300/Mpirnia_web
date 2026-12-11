@@ -2,12 +2,12 @@
 
 Website of Dr. Mehrdad Pirnia's lab at the University of Waterloo. A static site: plain HTML, CSS and JavaScript, served by GitHub Pages.
 
-The site tells his career as a flight: a home page with the lab's projects and crew, a journey page built from his LinkedIn posts (a flight profile of his career, dated moments, boarding passes for trips, the people he met), a page for each project, the team, publications and teaching.
+A home page with his expertise, the places he has worked, the projects by field and the team; a journey page built from his LinkedIn posts (his career path, dated moments, trips and the people he met); a page for each project; the team, publications and teaching.
 
 ## Pages
 
-- `index.html`: home. Hero, the nine projects as flip cards, the flight profile, photos, the crew on lanyard badges, latest papers.
-- `journey.html`: the career in seven legs, 31 moments with filters, trips, people met, media.
+- `index.html`: home. Hero with the Waterloo logo, expertise and numbers, logos of where he has worked, the projects as flip cards, the career line, photos, the team on lanyard badges, latest papers.
+- `journey.html`: the career in seven stages, the moments from his posts with filters, trips, people met, media.
 - `projects.html` and `projects/<slug>.html`: one page per project, with an interactive diagram, findings, photos, people, partners and papers.
 - `team.html`, `publications.html`, `teaching.html`.
 - `research/*.html`: the old research pages, now redirects to the matching project page.
@@ -22,8 +22,8 @@ python3 scripts/build.py
 
 - `data/people.json`: team members (role, years, topic, research areas, photo).
 - `data/publications.json`: every publication. The weekly update appends to it; you can also edit it by hand.
-- `data/projects.json`: the projects (title, question, approach, findings, photos, people, partners, which papers belong to each).
-- `data/journey.json`: the flight profile, moments, trips, people met and media, taken from his LinkedIn posts.
+- `data/projects.json`: the projects (field, title, question, approach, findings, photos, people, partners, which papers belong to each).
+- `data/journey.json`: the career stages, moments, trips, people met and media, taken from his LinkedIn posts.
 - Page layout and the diagrams: `scripts/build.py`. Styles: `css/site.css`. Motion: `js/site.js` (GSAP, ScrollTrigger and Lenis, in `js/vendor`).
 
 ### Adding a photo
@@ -48,6 +48,6 @@ Settings, Pages, Build and deployment: Source "Deploy from a branch", branch `ma
 ## Credits
 
 - Poppins by Indian Type Foundry, SIL Open Font License, self-hosted in `fonts/`.
-- 3D objects in `img/3d/` from Microsoft Fluent Emoji, MIT License.
+- Logos in `img/logos/` belong to their organizations and mark Dr. Pirnia's affiliations. The GE mark comes from Simple Icons.
 - GSAP and ScrollTrigger (GreenSock standard license, free for all uses) and Lenis (MIT), in `js/vendor/`.
 - Photographs from Dr. Pirnia's LinkedIn posts, the University of Waterloo and Waterloo News, used with his permission.

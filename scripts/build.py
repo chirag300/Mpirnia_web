@@ -13,9 +13,13 @@ PROJ = load('projects')
 JOUR = load('journey')
 EMAIL = 'mpirnia@uwaterloo.ca'
 TYPE = {'journal': 'Journal', 'conference': 'Conference', 'report': 'Report', 'pedagogical': 'Teaching', 'thesis': 'Thesis', 'book': 'Book'}
-AREAS = [('aviation', 'Electric aviation'), ('microgrids', 'Microgrids'), ('markets', 'Electricity markets'), ('ml', 'ML for power systems'),
+AREAS = [('aviation', 'Electric aviation'), ('microgrids', 'Microgrids'), ('markets', 'Electricity markets'), ('ml', 'Machine learning'),
          ('supply', 'Supply chains'), ('energy', 'Power and energy systems'), ('education', 'Engineering education')]
-AREA = dict(AREAS, capstone='Capstone design')
+FIELDS = {'energy': 'Power grids and electricity markets', 'ml': 'Machine learning and fault detection', 'supply': 'Supply chains and logistics',
+          'aviation': 'Electric aviation', 'teaching': 'Engineering design'}
+LOGOS = [('waterloo.svg', 'University of Waterloo', 'https://uwaterloo.ca/', 'white'), ('wisa.png', 'Waterloo Institute for Sustainable Aeronautics', 'https://uwaterloo.ca/sustainable-aeronautics/', 'white'),
+         ('ferc.png', 'Federal Energy Regulatory Commission', 'https://www.ferc.gov/', 'seal'), ('caiso.svg', 'California ISO', 'https://www.caiso.com/', 'mark'),
+         ('ge.svg', 'GE Grid Solutions', 'https://www.gevernova.com/', 'mark'), ('shaw.svg', 'Shaw Communications', 'https://www.shaw.ca/', 'mark')]
 SURNAME = re.compile(r'([^;,]+),')
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 LINKS = [('Google Scholar', 'https://scholar.google.com/citations?user=l4Ocvg4AAAAJ'), ('ORCID', 'https://orcid.org/0000-0002-9654-4365'),
@@ -58,11 +62,6 @@ def img(rel, alt, r, cls='', lazy=True, extra=''):
     return f'<img{c} src="{r}img/{rel}" width="{w}" height="{h}" alt="{E(alt)}"{" loading=\"lazy\"" if lazy else ""} decoding="async"{extra}>'
 
 
-def obj(name, r, cls='', speed=None, drift=None, spin=None, lazy=False):
-    a = ''.join(f' data-{k}="{v}"' for k, v in [('speed', speed), ('drift', drift), ('spin', spin)] if v is not None)
-    return f'<span class="obj {cls}"{a} aria-hidden="true"><span class="obj__m">{img(f"3d/{name}.webp", "", r, lazy=lazy)}</span></span>'
-
-
 def initials(name):
     return ''.join(w[0] for w in name.split()[:2])
 
@@ -78,7 +77,7 @@ def words(text, cls='w'):
 
 
 PLANE = '<path d="M-20 -1 L12 -4 Q22 -3 24 0 Q22 3 12 4 L-20 1 Z"/><path d="M-2 -3 L-10 -15 L-3 -15 L8 -3 Z"/><path d="M-2 3 L-10 15 L-3 15 L8 3 Z"/><path d="M-19 -1 L-24 -10 L-19 -10 L-13 -2 Z"/>'
-PLANE_ICON = f'<svg class="plane-ic" viewBox="-26 -17 52 34" aria-hidden="true" focusable="false">{PLANE}</svg>'
+ARROW = '<svg class="arrow-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>'
 
 
 # ---------- diagrams: real systems, drawn live ----------
@@ -88,6 +87,7 @@ def mini(kind):
         'routes': ''.join(f'<path class="lt" d="M60 60 Q {(60 + x) / 2} {min(60, y) - 26} {x} {y}" fill="none"/>' for x, y in [(150, 34), (230, 66), (300, 26), (340, 52)]) + ''.join(f'<circle class="{c}" cx="{x}" cy="{y}" r="{s}"/>' for x, y, c, s in [(60, 60, 'ac', 6), (150, 34, 'ln-f', 4), (230, 66, 'ln-f', 4), (300, 26, 'ln-f', 4), (340, 52, 'ln-f', 4)]),
         'microgrid': '<path class="ln" d="M10 48 H350"/><path class="lt" d="M70 48 V14 M160 48 V82 M250 48 V14 M320 48 V82"/><rect x="56" y="4" width="28" height="12" rx="3" class="ac"/><rect x="146" y="80" width="28" height="12" rx="3" class="vo"/><rect x="236" y="4" width="28" height="12" rx="3" class="vo"/><rect x="306" y="80" width="28" height="12" rx="3" class="ac"/>',
         'supply': '<path class="ln" d="M30 48 H330" stroke-dasharray="2 6"/>' + ''.join(f'<rect x="{x - 16}" y="32" width="32" height="32" rx="8" class="{c}"/>' for x, c in [(40, 'vo'), (140, 'ac'), (230, 'vo'), (320, 'ac')]),
+        'fresh': '<path class="ln" d="M30 48 H330" stroke-dasharray="2 6"/>' + ''.join(f'<rect x="{x - 16}" y="32" width="32" height="32" rx="8" class="{c}"/>' for x, c in [(40, 'vo'), (140, 'ac'), (230, 'vo'), (320, 'ac')]) + ''.join(f'<circle cx="{x}" cy="20" r="4" class="co"/>' for x in (90, 185, 275)),
         'grid': '<path class="ln" d="M20 70 H340"/>' + ''.join(f'<path class="lt" d="M{x} 70 V{y}"/><circle cx="{x}" cy="{y}" r="9" class="{c}"/>' for x, y, c in [(70, 30, 'vo'), (150, 22, 'ac'), (230, 34, 'vo'), (310, 26, 'ac')]),
         'nn': ''.join(f'<path class="lt" d="M{x1} {y1} L{x2} {y2}"/>' for x1, ys1, x2, ys2 in [(50, (22, 48, 74), 180, (14, 38, 58, 82)), (180, (14, 38, 58, 82), 310, (34, 62))] for y1 in ys1 for y2 in ys2) + ''.join(f'<circle cx="{x}" cy="{y}" r="6" class="{c}"/>' for x, ys, c in [(50, (22, 48, 74), 'vo'), (180, (14, 38, 58, 82), 'ln-f'), (310, (34, 62), 'ac')] for y in ys),
         'merit': '<path class="ln" d="M10 88 H80 V72 H150 V58 H220 V40 H290 V14 H350" fill="none"/><path class="ac-s" d="M196 4 V92" stroke-dasharray="5 4"/>',
@@ -103,9 +103,9 @@ LEGS = [(40, 170), (170, 262), (262, 480), (480, 600), (600, 820), (820, 960), (
 
 def career_svg():
     ticks = ''.join(f'<g class="leg" data-leg="{i}" data-x0="{a}" data-x1="{b}"><path class="lt" d="M{a + 4} 372 H{b - 4}"/><text x="{a + 4}" y="396">{E(f["phase"])}</text></g>' for i, ((a, b), f) in enumerate(zip(LEGS, JOUR['flight'])))
-    return f'''<svg class="fp__svg" viewBox="0 0 1200 410" role="img" aria-label="His career as a flight profile: taxi, take-off and climb through study, cruise through industry and lecturing, then a step climb into electric aviation and a new altitude as Associate Professor">
+    return f'''<svg class="fp__svg" viewBox="0 0 1200 410" role="img" aria-label="His career as a rising line: industry, a master’s and a PhD at Waterloo, electricity markets in California and Seattle, then lecturer, research group and Associate Professor at Waterloo">
 <path class="ground" d="M20 340 H1180"/><path class="fp__trail" d="{PROFILE}" pathLength="1"/><path class="fp__path" data-path d="{PROFILE}" pathLength="1"/>{ticks}
-<g class="fp__plane" data-plane transform="translate(1100 82)">{PLANE}</g></svg>'''
+<circle class="fp__dot" data-plane r="11" cx="0" cy="0" transform="translate(1100 82)"/></svg>'''
 
 
 PHASES = [('Taxi', 40, 190), ('Take-off', 190, 262), ('Climb', 262, 520), ('Cruise', 520, 820), ('Descent', 820, 1040), ('Landing', 1040, 1180)]
@@ -137,10 +137,17 @@ def big(kind):
 <g class="islandflow"><circle r="8" class="dot ac-f"><animateMotion dur="2.6s" repeatCount="indefinite" path="M235 390 V260 H675 V390"/></circle></g></svg>''',
                 '<div class="seg" role="group" aria-label="Operating mode"><button type="button" data-mode="grid" aria-pressed="true">Grid connected</button><button type="button" data-mode="island" aria-pressed="false">Islanded</button></div>',
                 'Islanded, the grid drops out and the battery carries the charger. The energy management system decides these flows every few minutes.')
+    if kind == 'fresh':
+        st = [('Farm', 'Harvest and pack', 'vo'), ('Cold storage', 'Sensors read quality', 'lt'), ('Distribution', 'Routes re-planned', 'ac'), ('Retailer', 'Stock by shelf life', 'lt'), ('Customer', 'Fresh on arrival', 'vo')]
+        nodes = ''.join(f'<g class="stage" tabindex="0"><rect x="{40 + i * 230}" y="150" width="200" height="110" rx="22" class="node n-{c}"/><text x="{140 + i * 230}" y="198" text-anchor="middle">{n}</text><text class="sub" x="{140 + i * 230}" y="228" text-anchor="middle">{s}</text></g>' for i, (n, s, c) in enumerate(st))
+        sensors = ''.join(f'<g class="flag"><circle cx="{140 + i * 230}" cy="118" r="10" class="co-f"/></g>' for i in (1, 2, 3))
+        dots = ''.join(f'<circle r="7" class="dot {c}"><animateMotion dur="5s" begin="-{b}s" repeatCount="indefinite" path="M140 205 H1060"/></circle>' for b, c in [(0, 'ink-f'), (1.6, 'ac-f'), (3.2, 'ink-f')])
+        return (f'<svg viewBox="0 0 1200 400" role="img" aria-label="A fresh produce supply chain in five stages, with IoT sensors reading quality along the way">{sensors}<path class="ln" d="M140 205 H1060" stroke-dasharray="3 10"/>{nodes}{dots}<text class="sub" x="600" y="330" text-anchor="middle">Each sensor reading can change the plan: which route, which store, how much to hold back</text></svg>',
+                '', 'The red points are IoT sensors. The model updates its decisions at each stage as their readings arrive.')
     if kind == 'supply':
         st = [('Feedstock', 'Biomass, waste and CO2', 'vo'), ('Pre-processing', 'Collected and prepared', 'lt'), ('Refinery', 'Converted to jet fuel', 'ac'), ('Blending', 'Mixed with fossil jet', 'lt'), ('Airport', 'Into the wing tanks', 'vo')]
         nodes = ''.join(f'<g class="stage" tabindex="0"><rect x="{40 + i * 230}" y="150" width="200" height="110" rx="22" class="node n-{c}"/><text x="{140 + i * 230}" y="198" text-anchor="middle">{n}</text><text class="sub" x="{140 + i * 230}" y="228" text-anchor="middle">{s}</text></g>' for i, (n, s, c) in enumerate(st))
-        dots = ''.join(f'<circle r="7" class="dot {c}"><animateMotion dur="5s" begin="{b}s" repeatCount="indefinite" path="M140 205 H1060"/></circle>' for b, c in [(0, 'ink-f'), (1.6, 'ac-f'), (3.2, 'ink-f')])
+        dots = ''.join(f'<circle r="7" class="dot {c}"><animateMotion dur="5s" begin="-{b}s" repeatCount="indefinite" path="M140 205 H1060"/></circle>' for b, c in [(0, 'ink-f'), (1.6, 'ac-f'), (3.2, 'ink-f')])
         return (f'<svg viewBox="0 0 1200 400" role="img" aria-label="A sustainable aviation fuel supply chain in five stages, from feedstock to the airport"><path class="ln" d="M140 205 H1060" stroke-dasharray="3 10"/>{nodes}{dots}<text class="sub" x="600" y="330" text-anchor="middle">Where to build each stage, how big, and how to ship between them, under uncertain supply and demand</text></svg>',
                 '', 'The model sites and sizes every stage at once, so the chain stays robust when feedstock or demand moves.')
     if kind == 'grid':
@@ -188,7 +195,7 @@ def head(title, desc, r):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{r}img/hero/pirnia.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232A5CFF'/%3E%3Cpath d='M9 22 L23 16 L9 10 L12 16 Z' fill='%23D8F34A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232A5CFF'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23D8F34A'/%3E%3C/svg%3E">
 <link rel="preload" href="{r}fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}css/site.css">
@@ -202,7 +209,7 @@ def nav(r, cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 <header class="nav"><div class="nav__pill">
-<a class="nav__mark" href="{r}index.html">{PLANE_ICON}<span>Pirnia Lab</span></a>
+<a class="nav__mark" href="{r}index.html"><span>Pirnia Lab</span></a>
 <nav aria-label="Main"><ul class="nav__links" id="menu">{links}</ul></nav>
 <a class="btn btn--volt btn--sm nav__cta" href="mailto:{EMAIL}">Say hello</a>
 <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -220,7 +227,7 @@ def foot(r):
 <div><h3>Elsewhere</h3><ul>{links}</ul></div><div><h3>This site</h3><ul><li><a href="{r}index.html">Home</a></li>{pages}</ul></div></div>
 </div>
 <div class="foot__mark" aria-hidden="true">PIRNIA</div>
-<p class="container foot__small">Publications update every Monday from Google Scholar and OpenAlex. Photos from Dr. Pirnia’s LinkedIn posts and the University of Waterloo. 3D objects from Microsoft Fluent Emoji, MIT licence.</p>
+<p class="container foot__small">Publications update every Monday from Google Scholar and OpenAlex. Photos from Dr. Pirnia’s LinkedIn posts and the University of Waterloo. Logos belong to their organizations.</p>
 </footer>
 <script src="{r}js/vendor/gsap.min.js" defer></script><script src="{r}js/vendor/ScrollTrigger.min.js" defer></script><script src="{r}js/vendor/lenis.min.js" defer></script><script src="{r}js/site.js" defer></script>
 </body>
@@ -262,10 +269,6 @@ def board(items, r, limit=None):
     return f'<ol class="rows">{rows}</ol>'
 
 
-def flap(text, cls=''):
-    return f'<span class="flap {cls}" aria-label="{E(text)}">' + ''.join(f'<span class="flap__c" aria-hidden="true">{E(c) if c != " " else "&nbsp;"}</span>' for c in text) + '</span>'
-
-
 def badge(p, r, i=0, lazy=True):
     back = ' '.join(v for v in [p['topic'] + '.', p['years']] if v)
     return f'''<li class="badge" style="--h:{70 + 40 * (i % 3)}px"><span class="badge__strap" aria-hidden="true"></span>
@@ -282,62 +285,78 @@ CREW = ['pirnia', 'elham', 'fei', 'chirag', 'marzieh', 'aamer', 'joshua']
 
 
 # ---------- home ----------
-STATEMENT = 'He started out improving operations at a telecom in Vancouver, priced electricity markets in California, and now flies an electric plane over Waterloo to learn what the grid will have to carry. His group builds the optimization and AI in between.'
+STATEMENT = ('He builds optimization and machine learning models for problems where energy, logistics and transportation meet: '
+             'electricity markets and power grids, microgrids, fault detection, fresh food supply chains and electric aviation. '
+             'Before Waterloo he worked on electricity markets at the California ISO and GE Grid Solutions.')
+EXPERTISE = ['Stochastic and robust optimization', 'Machine learning', 'Electricity markets', 'Power systems and microgrids', 'Supply chains and logistics', 'Electric aviation']
 WALL = [('pablo-defence', 'Pablo Verdugo-Rivadeneira’s PhD defence, with Claudio Cañizares', 'Pablo defends, 2026'),
         ('chile-group', 'With hosts and engineers in Santiago, Chile', 'Santiago, 2024'),
         ('summit-2023', 'The group at the WISA Summit', 'WISA Summit, 2023'),
-        ('eplane-cockpit', 'In the Velis Electro cockpit with pilot Aidan Albrechtas', 'Over Waterloo, 2026'),
+        ('irep-sorrento', 'Presenting phase-change storage research in Sorrento', 'Sorrento, 2025'),
         ('cors-2026', 'Group members with the CORS OR Challenge award', 'CORS, Kingston, 2026'),
         ('spain-talk', 'Sharing the group’s research in Spain', 'Barcelona, 2026'),
         ('summit-2024-panel', 'Chairing the electric aviation panel', 'WISA Summit, 2024')]
 
 
+def logo(f, name, r, cls=''):
+    if not os.path.exists(f'{ROOT}/img/logos/{f}'):  # shortcut: logos arrive by hand; a missing file renders its name
+        return f'<span class="logo logo--text {cls}">{E(name)}</span>'
+    return f'<img class="logo {cls}" src="{r}img/logos/{f}" alt="{E(name)}" decoding="async">'
+
+
+def logos(r):
+    return '<ul class="logos">' + ''.join(f'<li><a href="{u}" class="logos__a logos__a--{t}">{logo(f, n, r)}</a></li>' for f, n, u, t in LOGOS) + '</ul>'
+
+
 def home(r):
-    objs = ''.join(obj(n, r, f'obj--{c}', speed=s, drift=d, spin=sp) for n, c, s, d, sp in [
-        ('small-airplane', 'a', -0.55, 0.05, -25), ('battery', 'b', -0.3, -0.08, 30), ('high-voltage', 'c', -0.7, 0.12, 45),
-        ('sun', 'd', -0.2, 0.1, -60), ('globe-showing-americas', 'e', -0.45, -0.12, 40), ('gear', 'f', -0.6, 0.08, 120), ('cloud', 'g', -0.15, -0.05, 0)])
     giant = ''.join(f'<span class="giant__ch">{c}</span>' for c in 'PIRNIA')
     hero = sec('hero', 'sky', f'''<div class="giant" aria-hidden="true" data-speed="-0.12">{giant}</div>
 <div class="container hero__grid">
-<div class="hero__text"><h1 class="hero__h">Mehrdad Pirnia</h1><p class="hero__lede">Optimization and AI for power grids and electric flight, at Waterloo.</p>
-<div class="acts">{btn(f"{r}journey.html", "Follow his journey", cursor="Board")}<a class="link" href="{r}projects.html">See the projects</a></div></div>
-<figure class="hero__portrait" data-speed="0.08">{img("hero/pirnia.webp", "Mehrdad Pirnia, smiling, in a dark blazer and white shirt", r, lazy=False, extra=' fetchpriority="high"')}</figure>
-<svg class="spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text textLength="486" lengthAdjust="spacing"><textPath href="#ring" textLength="486" lengthAdjust="spacing">Associate Professor at Waterloo and Associate Director of WISA, </textPath></text><g transform="translate(100 100) scale(1.5)">{PLANE}</g></svg>
-<div class="objs">{objs}</div></div>''')
+<div class="hero__text"><a class="hero__uw" href="https://uwaterloo.ca/management-science-engineering/">{logo("waterloo.svg", "University of Waterloo", r, "logo--uw")}</a>
+<h1 class="hero__h">Mehrdad Pirnia</h1><p class="hero__role">Associate Professor, Management Science and Engineering</p>
+<p class="hero__lede">Optimization and machine learning for power grids, electricity markets, supply chains and electric aviation.</p>
+<div class="acts">{btn(f"{r}projects.html", "See the research", cursor="Open")}<a class="link" href="{r}journey.html">Follow his journey</a></div></div>
+<figure class="hero__portrait" data-speed="0.08">{img("hero/pirnia.webp", "Mehrdad Pirnia, smiling, in a dark blazer and white shirt", r, lazy=False, extra=' fetchpriority="high"')}</figure></div>''')
 
-    chips = ''.join(f'<li class="chip" style="--r:{t}deg">{c}</li>' for c, t in [('Associate Professor, Management Science and Engineering', -3), ('Associate Director, WISA', 2), ('PhD, Waterloo, 2014', -1), ('PEng', 4)])
+    staff = sum(p['group'] != 'faculty' for p in PPL['people'])
+    nums = [(len(PROJ['projects']), 'research projects'), (staff, 'postdocs and students in his group so far'), (len(LAB), 'publications'), (len(TALKS), 'conference talks and seminars')]
+    facts = ''.join(f'<li class="fact"><b>{v}</b><span>{t}</span></li>' for v, t in nums)
+    chips = ''.join(f'<li class="chip">{E(c)}</li>' for c in EXPERTISE)
     intro = sec('intro', 'white', f'''<div class="container intro__grid">
+<div class="intro__main"><p class="intro__who">Associate Professor at the University of Waterloo, Associate Director of the Waterloo Institute for Sustainable Aeronautics, PhD (Waterloo, 2014) and PEng.</p>
 <p class="scatter intro__text">{words(STATEMENT)}</p>
-<ul class="chips">{chips}</ul>
-<div class="intro__snaps">{snap("moments/eplane-ramp.webp", "Mehrdad Pirnia beside the Velis Electro on the ramp", r, "With the Velis Electro", -4, -0.1)}{snap("moments/class-selfie.webp", "Mehrdad Pirnia taking a selfie with his MSE 100 class", r, "MSE 100, Case Day", 5, 0.08)}</div>
+<h2 class="small-h">Expertise</h2><ul class="chips chips--flat">{chips}</ul></div>
+<div class="intro__snaps">{snap("moments/emh-2026-panel.webp", "Mehrdad Pirnia on the AI panel at the Energy Modelling Hub", r, "Energy Modelling Hub, 2026", -3, -0.1)}{snap("moments/class-selfie.webp", "Mehrdad Pirnia taking a selfie with his MSE 100 class", r, "MSE 100, Case Day", 4, 0.08)}</div>
+<ul class="facts facts--row">{facts}</ul>
 </div>''')
 
+    aff = sec('aff', 'ink', f'''<div class="container"><div class="head"><h2 class="heading">Where he has worked</h2><p>A university, a regulator, a grid operator, industry and a telecom.</p></div>{logos(r)}</div>''')
+
     cards = ''.join(f'''<li><a class="icard" href="{r}projects/{p["slug"]}.html" data-cursor="Open">
-<span class="icard__in"><span class="icard__face icard__front"><span class="icard__code">{p["code"]}</span>{obj(p["obj"], r, "icard__obj", lazy=True)}
-<h3 class="icard__t">{E(p["title"])}</h3><span class="icard__area">{AREA[p["area"]]}, {p["years"].lower()}</span>{mini(p["diagram"])}</span>
+<span class="icard__in"><span class="icard__face icard__front"><span class="icard__code">{p["code"]}</span>
+<h3 class="icard__t">{E(p["title"])}</h3><span class="icard__area">{FIELDS[p["area"]]}, {p["years"].lower()}</span>{mini(p["diagram"])}</span>
 <span class="icard__face icard__back"><span class="icard__q">{E(p["question"])}</span><span class="icard__go">Open the project</span></span></span></a></li>''' for p in PROJ['projects'])
-    fleet = sec('fleet', 'blue', f'''<div class="container fleet__head"><h2 class="heading">Nine projects in flight</h2><p>From battery data logged mid-air to prices on the Ontario grid. Hover a card to flip it.</p><a class="link" href="{r}projects.html">All projects</a></div>
+    fleet = sec('fleet', 'blue', f'''<div class="container fleet__head"><h2 class="heading">Research projects</h2><p>{len(PROJ["projects"])} projects in power grids and markets, machine learning, supply chains and electric aviation. Hover a card to flip it.</p><a class="link" href="{r}projects.html">Projects by field</a></div>
 <div class="fleet__track" data-track><ul class="fleet__row">{cards}</ul></div>''', 'projects')
 
     legs = ''.join(f'<li class="fp__leg" data-leg="{i}"><span class="fp__ph">{E(f["phase"])}</span><span class="fp__yr">{E(f["years"])}</span><span class="fp__ti">{E(f["title"])}</span></li>' for i, f in enumerate(JOUR['flight']))
-    flight = sec('flightpath', 'sky', f'''<div class="container"><div class="head"><h2 class="heading">A career in seven legs</h2><p>From a telecom floor to a new cruising altitude, and still climbing.</p></div>
+    career = sec('flightpath', 'sky', f'''<div class="container"><div class="head"><h2 class="heading">Career at a glance</h2><p>Industry, graduate school at Waterloo, electricity markets in the United States, then more than a decade of teaching and research at Waterloo.</p></div>
 <figure class="fp" data-fp="scrub">{career_svg()}<ol class="fp__legs">{legs}</ol></figure>
-<div class="acts">{btn(f"{r}journey.html", "Read the whole journey", "ink", "Board")}</div></div>''')
+<div class="acts">{btn(f"{r}journey.html", "Read the whole journey", "ink", "Open")}</div></div>''')
 
     wall = ''.join(snap(f'moments/{k}.webp', a, r, c, t, s) for (k, a, c), t, s in zip(WALL, [-5, 3, -2, 6, -4, 2, -6], [0.1, -0.12, 0.06, -0.08, 0.14, -0.05, 0.09]))
-    people = sec('wall', 'white', f'''<div class="container"><div class="head"><h2 class="heading">People along the way</h2><p>Defences, panels, flights and the whole group at a summit, from his own posts.</p></div>
-<div class="wall__pile">{wall}</div><div class="acts">{btn(f"{r}journey.html#moments", "All 31 moments", "ink")}</div></div>''')
+    people = sec('wall', 'white', f'''<div class="container"><div class="head"><h2 class="heading">People along the way</h2><p>Defences, panels, conferences and the whole group at a summit, from his own posts.</p></div>
+<div class="wall__pile">{wall}</div><div class="acts">{btn(f"{r}journey.html#moments", f"All {len(JOUR['moments'])} moments", "ink")}</div></div>''')
 
-    crew = sec('crew', 'volt', f'''<div class="container"><div class="head"><h2 class="heading">The crew</h2><p>His postdoc and current students. Tap a badge to see what each one works on.</p></div></div>
+    crew = sec('crew', 'volt', f'''<div class="container"><div class="head"><h2 class="heading">The team</h2><p>His postdoc and current students. Tap a badge to see what each one works on.</p></div></div>
 {rail([PEOPLE[k] for k in CREW], r)}<div class="container acts">{btn(f"{r}team.html", "Meet the whole team", "ink")}</div>''')
 
     latest = sorted(LAB, key=lambda x: (-x['year'], x['title']))
-    pubs = sec('board', 'ink', f'''<div class="container"><div class="head"><h2 class="heading">{flap("Latest papers")}</h2><p>Updated every Monday from Google Scholar and OpenAlex.</p></div>
+    pubs = sec('board', 'ink', f'''<div class="container"><div class="head"><h2 class="heading">Latest papers</h2><p>Updated every Monday from Google Scholar and OpenAlex.</p></div>
 {board(latest, r, 5)}<div class="acts">{btn(f"{r}publications.html", f"All {len(LAB)} publications")}</div></div>''')
-    return hero + intro + fleet + flight + people + crew + pubs
+    return hero + intro + aff + fleet + career + people + crew + pubs
 
 
-page('index.html', 'Mehrdad Pirnia, University of Waterloo', 'Dr. Mehrdad Pirnia, Associate Professor at the University of Waterloo: optimization and AI for power grids, electricity markets and electric aviation.', '', home)
 
 
 # ---------- journey ----------
@@ -357,7 +376,7 @@ def link_label(u):
 
 
 def moment(m, r, i):
-    ph = snap(m['photo'], m['title'], r, tilt=(-3, 2, -1, 3)[i % 4]) if m.get('photo') else obj({"paper": "bookmark-tabs", "media": "newspaper", "talk": "microphone"}.get(m["kind"], "sparkles"), r, "moment__obj", lazy=True)
+    ph = snap(m['photo'], m['title'], r, tilt=(-3, 2, -1, 3)[i % 4]) if m.get('photo') else ''
     w = f'<p class="moment__with">With {E(and_list(m["with"]))}</p>' if m.get('with') else ''
     lk = f'<a class="link" href="{E(m["link"])}">{link_label(m["link"])}</a>' if m.get('link') else ''
     return f'''<li class="moment {("is-l", "is-r")[i % 2]}" data-item data-kind="{m["kind"]}">{ph}<div class="moment__body"><p class="moment__meta"><time datetime="{m["date"]}">{day(m["date"])}</time><span class="tag">{KINDS[m["kind"]]}</span></p>
@@ -366,16 +385,13 @@ def moment(m, r, i):
 
 def journey(r):
     hero = sec('hero hero--sub', 'sky', f'''<div class="container sub__grid">
-<div class="sub__text"><h1 class="sub__h">The journey so far</h1><p class="hero__lede">From a telecom floor in Vancouver to electric planes over Waterloo.</p><div class="acts">{btn("#flight", "Start at take-off", cursor="Go")}</div></div>
-<div class="ticket" data-tilt><div class="ticket__main"><p class="ticket__who"><span>Passenger</span><b>Mehrdad Pirnia</b></p>
-<div class="ticket__route"><p><b>YVR</b><span>Vancouver, 2005</span></p>{PLANE_ICON}<p><b>YKF</b><span>Waterloo, today</span></p></div>
-<dl class="ticket__meta"><div><dt>Seat</dt><dd>Associate Professor</dd></div><div><dt>Class</dt><dd>Optimization</dd></div><div><dt>Legs</dt><dd>{len(JOUR["flight"])}</dd></div></dl></div>
-<div class="ticket__stub" aria-hidden="true"><b>YKF</b><span class="bars"></span></div></div>
-<div class="objs">{obj("airplane-departure", r, "obj--h1", -0.4, 0.05, -20)}{obj("world-map", r, "obj--h2", -0.25, -0.06, 15)}{obj("admission-tickets", r, "obj--h3", -0.6, 0.1, 40)}</div></div>''')
+<div class="sub__text"><h1 class="sub__h">The journey so far</h1><p class="hero__lede">From operations at a Canadian telecom to electricity markets in California, and back to Waterloo as a professor.</p><div class="acts">{btn("#career", "See his career", cursor="Go")}</div></div>
+<div class="phero__pic">{snap("moments/wisa-director.webp", "Mehrdad Pirnia, Associate Director of WISA", r, "Associate Director of WISA, 2025", -3, 0.06, "snap--big", False)}</div></div>''')
+    aff = sec('aff', 'ink', f'<div class="container"><div class="head"><h2 class="heading">Where he has worked</h2></div>{logos(r)}</div>')
 
     legs = ''.join(f'<li class="fp__leg" data-leg="{i}"><span class="fp__ph">{E(f["phase"])}</span><span class="fp__yr">{E(f["years"])}</span><h3 class="fp__ti">{E(f["title"])}</h3><span class="fp__pl">{E(f["place"])}</span><p>{E(f["text"])}</p></li>' for i, f in enumerate(JOUR['flight']))
-    flight = sec('fly', 'white', f'''<div class="fly__pin"><div class="container"><div class="head"><h2 class="heading">Seven legs, one climb</h2></div>
-<figure class="fp fp--big" data-fp="pin">{career_svg()}<ol class="fp__legs fp__legs--story">{legs}</ol></figure></div></div>''', 'flight')
+    flight = sec('fly', 'white', f'''<div class="fly__pin"><div class="container"><div class="head"><h2 class="heading">Career path</h2></div>
+<figure class="fp fp--big" data-fp="pin">{career_svg()}<ol class="fp__legs fp__legs--story">{legs}</ol></figure></div></div>''', 'career')
 
     ms = JOUR['moments']
     kc = Counter(m['kind'] for m in ms)
@@ -386,14 +402,12 @@ def journey(r):
             year = m['date'][:4]
             items.append(f'<li class="yr" data-group-head aria-hidden="true">{year}</li>')
         items.append(moment(m, r, i))
-    moments = sec('moments', 'sky', f'''<div class="container" data-filter><div class="head"><h2 class="heading">Moments</h2><p>{len(ms)} moments from his posts: talks, defences, awards, flights and the people he met.</p></div>
+    moments = sec('moments', 'sky', f'''<div class="container" data-filter><div class="head"><h2 class="heading">Moments</h2><p>{len(ms)} moments from his posts: talks, papers, defences, awards, teaching and the people he met.</p></div>
 <div class="tools"><div class="seg seg--wrap" role="group" aria-label="Show">{chips}</div><span class="count" data-count aria-live="polite"></span></div>
-<div class="contrail"><span class="contrail__plane" aria-hidden="true">{PLANE_ICON}</span><ol class="timeline">{"".join(items)}</ol></div><p class="empty" data-empty hidden>Nothing of that kind yet.</p></div>''', 'moments')
+<div class="contrail"><ol class="timeline">{"".join(items)}</ol></div><p class="empty" data-empty hidden>Nothing of that kind yet.</p></div>''', 'moments')
 
-    passes = ''.join(f'''<li class="pass" style="--r:{(-2, 1, -1, 2, 0)[i % 5]}deg"><div class="pass__main"><p class="pass__route"><b>YKF</b>{PLANE_ICON}<b>{t["to"]}</b></p>
-<p class="pass__cities"><span>Waterloo</span><span>{E(t["city"])}</span></p><p class="pass__event">{E(t["event"])}</p>
-<dl class="pass__meta"><div><dt>Role</dt><dd>{E(t["role"])}</dd></div><div><dt>Year</dt><dd>{t["year"]}</dd></div></dl></div><div class="pass__stub" aria-hidden="true"><b>{t["to"]}</b><span class="bars"></span></div></li>''' for i, t in enumerate(JOUR['trips']))
-    trips = sec('passes', 'blue', f'''<div class="container"><div class="head"><h2 class="heading">Boarding passes</h2><p>{len(JOUR["trips"])} trips away from Waterloo to talk about the work, printed from YKF, where the e-plane flies.</p></div><ul class="pass__grid">{passes}</ul></div>''')
+    cards = ''.join(f'<li class="trip"><span class="trip__y">{t["year"]}</span><h3 class="trip__city">{E(t["city"])}</h3><p class="trip__event">{E(t["event"])}</p><p class="small">{E(t["role"])}</p></li>' for t in JOUR['trips'])
+    trips = sec('trips', 'blue', f'''<div class="container"><div class="head"><h2 class="heading">Talks around the world</h2><p>{len(JOUR["trips"])} trips away from Waterloo to present the group’s work.</p></div><ul class="trips__grid">{cards}</ul></div>''')
 
     half = (len(JOUR['met']) + 1) // 2
     row = lambda xs: ''.join(f'<li><b>{E(n)}</b><span>{E(c)}</span></li>' for n, c in xs)
@@ -401,33 +415,38 @@ def journey(r):
 <div class="marquee"><ul class="marquee__row">{row(JOUR["met"][:half])}</ul><ul class="marquee__row" aria-hidden="true">{row(JOUR["met"][:half])}</ul></div>
 <div class="marquee marquee--rev"><ul class="marquee__row">{row(JOUR["met"][half:])}</ul><ul class="marquee__row" aria-hidden="true">{row(JOUR["met"][half:])}</ul></div>''')
 
-    news = ''.join(f'<li><a class="news" href="{E(u)}" data-cursor="Read"><span class="news__t">{E(t)}</span><span class="news__s">{E(s)}</span><span class="news__go" aria-hidden="true">{PLANE_ICON}</span></a></li>' for t, s, u in JOUR['media'])
-    media = sec('media', 'volt', f'<div class="container"><div class="head"><h2 class="heading">In the news</h2><p>Electric flight, mostly, on TV, radio and the page.</p></div><ul class="newslist">{news}</ul></div>')
-    return hero + flight + moments + trips + met + media
+    news = ''.join(f'<li><a class="news" href="{E(u)}" data-cursor="Read"><span class="news__t">{E(t)}</span><span class="news__s">{E(s)}</span><span class="news__go" aria-hidden="true">{ARROW}</span></a></li>' for t, s, u in JOUR['media'])
+    media = sec('media', 'volt', f'<div class="container"><div class="head"><h2 class="heading">In the news</h2><p>On TV, radio and in print.</p></div><ul class="newslist">{news}</ul></div>')
+    return hero + aff + flight + moments + trips + met + media
 
 
-page('journey.html', 'His journey, Mehrdad Pirnia', 'From a telecom in Vancouver to electric planes over Waterloo: Dr. Mehrdad Pirnia’s career, talks, trips and the people he met.', 'journey', journey)
+page('journey.html', 'His journey, Mehrdad Pirnia', 'Dr. Mehrdad Pirnia’s career from industry to professor at Waterloo, with his talks, trips and the people he met.', 'journey', journey)
 
 
 # ---------- projects ----------
 def projects(r):
-    hero = sec('hero hero--sub', 'sky', f'''<div class="container sub__grid"><div class="sub__text"><h1 class="sub__h">Projects</h1><p class="hero__lede">Nine lines of work, from cockpit data to market prices.</p><div class="acts">{btn("#list", "See them all", cursor="Go")}</div></div>
-<div class="orbit" aria-hidden="true">{"".join(obj(p["obj"], r, f"orbit__o orbit__o--{i}", -0.1 * (i % 4) - 0.2, None, 30 * (i % 3) - 30) for i, p in enumerate(PROJ["projects"]))}</div></div>''')
-    rows = ''.join(f'''<li><a class="prow" href="{r}projects/{p["slug"]}.html" data-img="{r}img/{p["hero"]}" data-cursor="Open"><span class="prow__code">{p["code"]}</span><span class="prow__t">{E(p["title"])}</span><span class="prow__line">{E(p["line"])}</span><span class="prow__meta"><span>{AREA[p["area"]]}</span><span>{E(p["years"])}</span></span></a></li>''' for p in PROJ['projects'])
-    lst = sec('plist', 'white', f'<div class="container"><ol class="prows">{rows}</ol></div><div class="peek" aria-hidden="true"><img src="{r}img/{PROJ["projects"][0]["hero"]}" alt=""></div>', 'list', 'All projects')
+    by = {}
+    for p in PROJ['projects']:
+        by.setdefault(p['area'], []).append(p)
+    idx = ''.join(f'<li><a href="#f-{k}"><b>{len(ps)}</b><span>{FIELDS[k]}</span></a></li>' for k, ps in by.items())
+    hero = sec('hero hero--sub', 'sky', f'''<div class="container sub__grid"><div class="sub__text"><h1 class="sub__h">Projects</h1><p class="hero__lede">{len(PROJ["projects"])} projects across energy, machine learning, logistics and aviation, each with its own page.</p><div class="acts">{btn("#list", "See them all", cursor="Go")}</div></div>
+<ul class="fields">{idx}</ul></div>''')
+    row = lambda p: f'''<li><a class="prow" href="{r}projects/{p["slug"]}.html" data-img="{r}img/{p["hero"]}" data-cursor="Open"><span class="prow__code">{p["code"]}</span><span class="prow__t">{E(p["title"])}</span><span class="prow__line">{E(p["line"])}</span><span class="prow__meta"><span>{E(p["status"])}</span><span>{E(p["years"])}</span></span></a></li>'''
+    groups = ''.join(f'<div class="pgroup" id="f-{k}"><h2 class="pgroup__h">{FIELDS[k]}</h2><ol class="prows">{"".join(row(p) for p in ps)}</ol></div>' for k, ps in by.items())
+    lst = sec('plist', 'white', f'<div class="container">{groups}</div><div class="peek" aria-hidden="true"><img src="{r}img/{PROJ["projects"][0]["hero"]}" alt=""></div>', 'list', 'All projects')
     other = ''.join(f'<li class="thread">{face(PEOPLE[pid], r, "thread__img")}<div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>' for t, d, pid in PROJ['other'])
-    oth = sec('others', 'sky', f'<div class="container"><div class="head"><h2 class="heading">Other threads</h2><p>Smaller lines of work, each led by one student or postdoc.</p></div><ul class="threads">{other}</ul></div>')
+    oth = sec('others', 'sky', f'<div class="container"><div class="head"><h2 class="heading">Other threads</h2><p>Smaller lines of work, each led by one student.</p></div><ul class="threads">{other}</ul></div>')
     return hero + lst + oth
 
 
-page('projects.html', 'Projects, Pirnia Lab', 'Electric planes, airport microgrids, neural power-flow solvers, electricity markets and more: the projects of Dr. Mehrdad Pirnia’s group.', 'projects', projects)
+page('projects.html', 'Projects, Pirnia Lab', 'Electricity markets, microgrids, neural power-flow solvers, fault detection, fresh food supply chains and electric aviation: the projects of Dr. Mehrdad Pirnia’s group.', 'projects', projects)
 
 
 def project(p, nxt):
     def body(r):
         hero = sec('hero hero--sub phero', 'sky', f'''<div class="container sub__grid"><div class="sub__text"><h1 class="sub__h">{E(p["title"])}</h1><p class="hero__lede">{E(p["line"])}</p>
-<ul class="tags"><li class="tag tag--code">{p["code"]}</li><li class="tag">{AREA[p["area"]]}</li><li class="tag">{E(p["years"])}</li><li class="tag">{E(p["status"])}</li></ul><div class="acts">{btn("#how", "How it works", cursor="Go")}<a class="link" href="{r}projects.html">All projects</a></div></div>
-<div class="phero__pic">{snap(p["hero"], p["title"], r, tilt=-3, speed=0.06, cls="snap--big", lazy=False)}{obj(p["obj"], r, "phero__obj", -0.35, 0.04, 35)}</div></div>''')
+<ul class="tags"><li class="tag tag--code">{p["code"]}</li><li class="tag">{FIELDS[p["area"]]}</li><li class="tag">{E(p["years"])}</li><li class="tag">{E(p["status"])}</li></ul><div class="acts">{btn("#how", "How it works", cursor="Go")}<a class="link" href="{r}projects.html">All projects</a></div></div>
+<div class="phero__pic">{snap(p["hero"], p["title"], r, tilt=-3, speed=0.06, cls="snap--big", lazy=False)}</div></div>''')
         q = sec('question', 'white', f'<div class="container"><p class="scatter statement">{words(p["question"])}</p></div>')
         steps = ''.join(f'<li class="step-card" style="--r:{(-4, 3, -2)[i]}deg"><span class="step-card__n">0{i + 1}</span><p>{E(a)}</p></li>' for i, a in enumerate(p['approach']))
         how = sec('how', 'sky', f'<div class="container"><div class="head"><h2 class="heading">The approach</h2></div><ol class="steps">{steps}</ol></div>', 'how')
@@ -443,13 +462,13 @@ def project(p, nxt):
         partners = ''.join(f'<li class="chip">{E(x)}</li>' for x in p['partners'])
         crew = sec('crew crew--proj', 'volt', f'<div class="container"><div class="head"><h2 class="heading">Who works on it</h2><p>Tap a badge to see what each person works on.</p></div></div>{rail(ppl, r)}<div class="container"><h3 class="small-h">With</h3><ul class="chips chips--flat">{partners}</ul></div>')
         mine = sorted([x for x in LAB if re.search(p['pubs'], x['title'], re.I)], key=lambda x: (-x['year'], x['title'])) if p['pubs'] != '^$' else []
-        papers = sec('board', 'ink', f'<div class="container"><div class="head"><h2 class="heading">{flap("Papers")}</h2><p>{len(mine)} from this project so far.</p></div>{board(mine, r)}</div>', 'papers') if mine else ''
+        papers = sec('board', 'ink', f'<div class="container"><div class="head"><h2 class="heading">Papers</h2><p>{len(mine)} from this project so far.</p></div>{board(mine, r)}</div>', 'papers') if mine else ''
         teams = ''
         if p['slug'] == 'capstone':
             teams = sec('teams', 'white', '<div class="container"><div class="head"><h2 class="heading">Four teams, four final reports</h2></div><ul class="teamlist">' + ''.join(f'<li class="team-card"><h3>{E(n)}</h3><p>{E(d)}</p><p class="small">{E(t)}</p><div class="acts"><a class="link" href="{r}capstone-projects/{f}">Final report</a>{f'<a class="link" href="{w}">Project site</a>' if w else ""}</div></li>' for n, t, d, f, w in PROJ['capstone_teams']) + '</ul></div>')
-        links = ''.join(f'<li><a class="news" href="{E(u)}" data-cursor="Read"><span class="news__t">{E(t)}</span><span class="news__s">{E(s)}</span><span class="news__go" aria-hidden="true">{PLANE_ICON}</span></a></li>' for t, s, u in p['links'])
+        links = ''.join(f'<li><a class="news" href="{E(u)}" data-cursor="Read"><span class="news__t">{E(t)}</span><span class="news__s">{E(s)}</span><span class="news__go" aria-hidden="true">{ARROW}</span></a></li>' for t, s, u in p['links'])
         more = sec('media', 'white', f'<div class="container"><div class="head"><h2 class="heading">Read more</h2></div><ul class="newslist">{links}</ul></div>') if p['links'] else ''
-        nx = sec('next-sec', 'blue', f'<div class="container"><a class="next" href="{r}projects/{nxt["slug"]}.html" data-cursor="Next"><span class="next__l">Next project</span><span class="next__t">{E(nxt["title"])}</span>{obj(nxt["obj"], r, "next__obj", lazy=True)}</a></div>')
+        nx = sec('next-sec', 'blue', f'<div class="container"><a class="next" href="{r}projects/{nxt["slug"]}.html" data-cursor="Next"><span class="next__l">Next project</span><span class="next__t">{E(nxt["title"])}</span><span class="next__f">{FIELDS[nxt["area"]]}</span></a></div>')
         return hero + q + how + dia + found + photos + crew + teams + papers + more + nx
     page(f'projects/{p["slug"]}.html', f'{p["title"]}, Pirnia Lab', p['line'], 'projects', body)
 
@@ -470,7 +489,7 @@ GROUP = {'faculty': 'Faculty', 'pdf': 'Postdoctoral fellows', 'phd': 'PhD', 'mas
 def team(r):
     cur = [p for p in PPL['people'] if p['current']]
     c = Counter(p['current'] for p in PPL['people'])
-    hero = sec('hero hero--sub thero', 'volt', f'''<div class="container"><div class="sub__text"><h1 class="sub__h">Team</h1><p class="hero__lede">{c[True]} on the crew now and {c[False]} alumni, from undergraduates to postdocs.</p></div></div>
+    hero = sec('hero hero--sub thero', 'volt', f'''<div class="container"><div class="sub__text"><h1 class="sub__h">Team</h1><p class="hero__lede">{c[True]} in the group now and {c[False]} alumni, from undergraduates to postdocs.</p></div></div>
 {rail(cur, r, "rail--hero")}''')
     cards = {g: [] for g in GROUP}
     for p in sorted(PPL['people'], key=lambda p: (list(GROUP).index(p['group']), not p['current'])):
@@ -484,7 +503,7 @@ def team(r):
 <div class="tools">{seg('status', [('current', 'Current'), ('alumni', 'Alumni'), ('all', 'Everyone')], 'all')}{seg('role', [('all', 'All roles')] + list(GROUP.items()), 'all')}<label class="visually-hidden" for="tq">Search people</label><input class="search" id="tq" type="search" placeholder="Search by name or topic" autocomplete="off"><span class="count" data-count aria-live="polite"></span></div>
 {groups}<p class="empty" data-empty hidden>No one matches. Try a surname or a topic such as microgrids.</p></div>''')
     pt = ''.join(f'<li class="collab"><h3>{E(k)}</h3><p>{E(", ".join(v))}</p></li>' for k, v in PPL['partners'].items())
-    collab = sec('collab-sec', 'white', f'<div class="container"><div class="head"><h2 class="heading">Also on the e-plane work</h2><p>Pilots, engineers and students named on the electric aviation papers.</p></div><ul class="collabs">{pt}</ul></div>')
+    collab = sec('collab-sec', 'white', f'<div class="container"><div class="head"><h2 class="heading">Electric aviation collaborators</h2><p>Pilots, engineers and students named on the electric aviation papers.</p></div><ul class="collabs">{pt}</ul></div>')
     return hero + directory + collab
 
 
@@ -497,7 +516,7 @@ def publications(r):
     tc = Counter(x['type'] for x in items)
     seg = lambda key, opts: f'<div class="seg seg--wrap" role="group" aria-label="{key}">' + ''.join(f'<button type="button" data-key="{key}" data-val="{v}" aria-pressed="{str(v == "all").lower()}">{n}</button>' for v, n in opts) + '</div>'
     n_new = sum(x['isNew'] for x in items)
-    hero = sec('hero hero--sub pubhero', 'ink', f'''<div class="container"><div class="sub__text"><h1 class="sub__h">{flap("Publications")}</h1><p class="hero__lede">{len(items)} papers, reports and theses, refreshed every Monday from Google Scholar and OpenAlex.{f" The last refresh found {n_new} new." if n_new else ""}</p>
+    hero = sec('hero hero--sub pubhero', 'ink', f'''<div class="container"><div class="sub__text"><h1 class="sub__h">Publications</h1><p class="hero__lede">{len(items)} papers, reports and theses, refreshed every Monday from Google Scholar and OpenAlex.{f" The last refresh found {n_new} new." if n_new else ""}</p>
 <div class="acts">{btn("#list", "Search them", cursor="Go")}<a class="link" href="{LINKS[0][1]}">Google Scholar</a></div></div></div>''')
     years = []
     for x in items:
@@ -514,15 +533,15 @@ page('publications.html', 'Publications, Pirnia Lab', 'Journal papers, conferenc
 
 
 # ---------- teaching ----------
-COURSES = [('MSE 100', 'Management Engineering Concepts', 'MSCI 100 2021 to 2023, MSE 100 2024', 'Decision making, process analysis, teamwork, project management and a small-group design project, with a Case Day on campus energy.', 'light-bulb'),
-           ('MSE 271', 'Advanced Calculus and Numerical Methods', 'MSCI 271 2021, MSE 271 2024 and 2026', 'Differential equations, vector calculus and numerical methods for management engineering.', 'straight-ruler'),
-           ('MSCI 253', 'Probability and Statistics 2', '2021 and 2022', 'The second course in probability and statistics for management engineers.', 'abacus'),
-           ('MSCI 331', 'Introduction to Optimization', '2021', 'Formulating and solving optimization models, the backbone of his research.', 'bullseye'),
-           ('MSE 332', 'Deterministic Optimization Models and Methods', '2026', 'Deterministic optimization models and the methods that solve them.', 'puzzle-piece'),
-           ('MSE 446', 'Introduction to Machine Learning', 'MSCI 446 2021 and 2024, MSE 446 2025 and 2026', 'Supervised and unsupervised learning in R and Python, from regression to neural networks.', 'laptop'),
-           ('MSE 623', 'Big Data Analytics', '2026', 'Machine learning tools from clustering to deep learning, paper presentations and a research project.', 'bar-chart'),
-           ('WatSPEED', 'Supervised Machine Learning', '2023', 'An eight-week course for professionals on implementing and evaluating supervised learning.', 'telescope'),
-           ('WatSPEED', 'Neural Networks', '2026', 'Eight hands-on weeks for professionals: TensorFlow, Keras and PyTorch, CNNs, transformers built step by step, reinforcement learning, SHAP and LIME.', 'thought-balloon')]
+COURSES = [('MSE 100', 'Management Engineering Concepts', 'MSCI 100 2021 to 2023, MSE 100 2024', 'Decision making, process analysis, teamwork, project management and a small-group design project, with a Case Day on campus energy.'),
+           ('MSE 271', 'Advanced Calculus and Numerical Methods', 'MSCI 271 2021, MSE 271 2024 and 2026', 'Differential equations, vector calculus and numerical methods for management engineering.'),
+           ('MSCI 253', 'Probability and Statistics 2', '2021 and 2022', 'The second course in probability and statistics for management engineers.'),
+           ('MSCI 331', 'Introduction to Optimization', '2021', 'Formulating and solving optimization models, the backbone of his research.'),
+           ('MSE 332', 'Deterministic Optimization Models and Methods', '2026', 'Deterministic optimization models and the methods that solve them.'),
+           ('MSE 446', 'Introduction to Machine Learning', 'MSCI 446 2021 and 2024, MSE 446 2025 and 2026', 'Supervised and unsupervised learning in R and Python, from regression to neural networks.'),
+           ('MSE 623', 'Big Data Analytics', '2026', 'Machine learning tools from clustering to deep learning, paper presentations and a research project.'),
+           ('WatSPEED', 'Supervised Machine Learning', '2023', 'An eight-week course for professionals on implementing and evaluating supervised learning.'),
+           ('WatSPEED', 'Neural Networks', '2026', 'Eight hands-on weeks for professionals: TensorFlow, Keras and PyTorch, CNNs, transformers built step by step, reinforcement learning, SHAP and LIME.')]
 TALKS = [
  (2025, 'Explainability of neural network solvers on the optimal power flow problem', 'AI and DX Electric Power Summit, Stanford'),
  (2024, 'ML-based algorithm for solving the transmission network expansion planning problem', 'International Symposium on Mathematical Programming, Montreal'),
@@ -577,9 +596,9 @@ assert len(TALKS) == 48
 
 def teaching(r):
     hero = sec('hero hero--sub', 'sky', f'''<div class="container sub__grid"><div class="sub__text"><h1 class="sub__h">Teaching</h1><p class="hero__lede">From first-year concepts to machine learning, plus case days and {len(TALKS)} talks since 2009.</p><div class="acts">{btn("#courses", "See the courses", cursor="Go")}</div></div>
-<div class="phero__pic">{snap("moments/class-selfie.webp", "Mehrdad Pirnia taking a selfie with his first-year class", r, "MSE 100, fall 2024", -3, 0.06, "snap--big", False)}{obj("graduation-cap", r, "phero__obj", -0.35, 0.04, -25)}{obj("light-bulb", r, "phero__obj phero__obj--2", -0.55, -0.05, 30)}</div></div>''')
-    cards = ''.join(f'''<li><button type="button" class="flip" aria-pressed="false"><span class="flip__in"><span class="flip__face flip__front">{obj(o, r, "flip__obj", lazy=True)}<span class="course__code{" course__code--long" if len(c) > 7 else ""}">{c}</span><span class="course__t">{E(t)}</span><span class="course__y">{E(y)}</span></span>
-<span class="flip__face flip__back"><span class="course__code">{c}</span><span class="course__d">{E(d)}</span></span></span></button></li>''' for c, t, y, d, o in COURSES)
+<div class="phero__pic">{snap("moments/class-selfie.webp", "Mehrdad Pirnia taking a selfie with his first-year class", r, "MSE 100, fall 2024", -3, 0.06, "snap--big", False)}</div></div>''')
+    cards = ''.join(f'''<li><button type="button" class="flip" aria-pressed="false"><span class="flip__in"><span class="flip__face flip__front"><span class="course__code{" course__code--long" if len(c) > 7 else ""}">{c}</span><span class="course__t">{E(t)}</span><span class="course__y">{E(y)}</span></span>
+<span class="flip__face flip__back"><span class="course__code">{c}</span><span class="course__d">{E(d)}</span></span></span></button></li>''' for c, t, y, d in COURSES)
     courses = sec('courses', 'white', f'<div class="container"><div class="head"><h2 class="heading">Courses</h2><p>Tap or hover a card to turn it over.</p></div><ul class="flips">{cards}</ul></div>', 'courses')
     tm = [m for m in JOUR['moments'] if m['kind'] == 'teaching' and m.get('photo')]
     room = ''.join(f'<li class="room">{snap(m["photo"], m["title"], r, tilt=(-3, 2, -2, 3)[i % 4], speed=(0.06, -0.08, 0.05, -0.04)[i % 4])}<h3>{E(m["title"])}</h3><p>{E(m["text"])}</p></li>' for i, m in enumerate(tm))
@@ -598,4 +617,5 @@ def teaching(r):
 
 
 page('teaching.html', 'Teaching and talks, Mehrdad Pirnia', 'Courses taught by Dr. Mehrdad Pirnia, his textbook, classroom events and his talks since 2009.', 'teaching', teaching)
+page('index.html', 'Mehrdad Pirnia, University of Waterloo', 'Dr. Mehrdad Pirnia, Associate Professor of Management Science and Engineering at the University of Waterloo: optimization and machine learning for power grids, electricity markets, supply chains and electric aviation.', '', home)
 print('built')

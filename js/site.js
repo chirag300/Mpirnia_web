@@ -139,28 +139,6 @@
     }
   });
 
-  // ---------- the boarding pass leans toward the pointer ----------
-  if (fine && !reduce) $$('[data-tilt]').forEach((c) => {
-    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 16}deg`); c.style.setProperty('--rx', `${-((e.clientY - r.top) / r.height - 0.5) * 16}deg`); });
-    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
-  });
-
-  // ---------- split-flap headings riffle once when they arrive ----------
-  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  if (!reduce) $$('.flap').forEach((f) => {
-    const cells = $$('.flap__c', f).filter((c) => c.textContent.trim());
-    const fin = cells.map((c) => c.textContent);
-    const ob = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; ob.disconnect();
-      cells.forEach((c, i) => {
-        let k = 0; const n = 8 + i * 2;
-        const tick = () => { c.textContent = k++ < n ? ABC[(Math.random() * ABC.length) | 0] : fin[i]; if (k <= n) setTimeout(tick, 45); };
-        tick();
-      });
-    }, { threshold: 0.6 });
-    ob.observe(f);
-  });
-
   if (!motion) { ready(); return; }
 
   // ================= motion from here on =================
@@ -187,17 +165,14 @@
   if (document.querySelector('.giant')) {
     tl.from('.giant__ch', { yPercent: 90, opacity: 0, duration: 1.4, stagger: 0.07 }, 0)
       .from('.hero__portrait img', { y: 120, scale: 0.9, opacity: 0, duration: 1.5 }, 0.2)
-      .from('.hero__h, .hero__lede, .hero__text .acts', { y: 40, opacity: 0, duration: 1.1, stagger: 0.1 }, 0.5)
-      .from('.spin', { scale: 0, rotate: -120, duration: 1.4, ease: 'back.out(1.6)' }, 0.8);
+      .from('.hero__uw, .hero__h, .hero__role, .hero__lede, .hero__text .acts', { y: 40, opacity: 0, duration: 1.1, stagger: 0.1 }, 0.5);
   } else {
     tl.from('.hero--sub .sub__text > *', { y: 50, opacity: 0, duration: 1.1, stagger: 0.09 }, 0)
-      .from('.phero__pic, .orbit', { y: 90, rotate: 8, opacity: 0, duration: 1.4 }, 0.15)
-      .from('.ticket', { '--ry': '55deg', '--rx': '-25deg', opacity: 0, duration: 1.6 }, 0.15);
+      .from('.phero__pic, .fields', { y: 90, opacity: 0, duration: 1.4 }, 0.15);
   }
-  tl.from('.hero .obj > .obj__m, .hero--sub .objs .obj > .obj__m, .phero__pic .obj > .obj__m, .orbit .obj > .obj__m', { scale: 0, rotate: -60, duration: 1.1, ease: 'back.out(1.9)', stagger: 0.07 }, 0.6);
   ready();
 
-  // scroll parallax: hero pieces leave at their own speeds, the 3D objects scatter and turn
+  // scroll parallax: hero pieces leave at their own speeds
   $$('.hero [data-speed], .hero--sub [data-speed]').forEach((el) => {
     G.to(el, {
       y: () => parseFloat(el.dataset.speed) * vh(), x: () => parseFloat(el.dataset.drift || 0) * innerWidth, rotate: parseFloat(el.dataset.spin || 0), ease: 'none',
@@ -211,18 +186,12 @@
     G.fromTo(el, { y: -d }, { y: d, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  // the pointer nudges the 3D objects
-  if (fine) $$('.hero, .hero--sub').forEach((h) => {
-    const ms = $$('.obj__m', h).map((m, i) => ({ x: G.quickTo(m, 'x', { duration: 1, ease: 'power3' }), y: G.quickTo(m, 'y', { duration: 1, ease: 'power3' }), k: 14 + (i % 4) * 10 }));
-    h.addEventListener('pointermove', (e) => { const dx = e.clientX / innerWidth - 0.5, dy = e.clientY / innerHeight - 0.5; ms.forEach((m) => { m.x(dx * m.k * 2); m.y(dy * m.k * 2); }); });
-  });
-
   // scattered words drift into their sentence
   $$('.scatter').forEach((p) => G.from($$('.w', p), {
     opacity: 0.1, x: () => G.utils.random(-120, 120), y: () => G.utils.random(-60, 60), rotate: () => G.utils.random(-14, 14), ease: 'none', stagger: 0.012,
     scrollTrigger: { trigger: p, start: 'top 92%', end: 'top 30%', scrub: 1 },
   }));
-  G.from('.chips .chip', { y: 60, opacity: 0, rotate: (i) => (i % 2 ? 18 : -18), stagger: 0.08, duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.chips', start: 'top 90%' } });
+  $$('.chips').forEach((c) => G.from($$('.chip', c), { y: 30, opacity: 0, stagger: 0.06, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 90%' } }));
 
   // section headings rise and settle
   $$('.sec:not(.hero):not(.hero--sub) .heading').forEach((h) => G.from(h, { yPercent: 40, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 62%', scrub: true } }));
@@ -242,7 +211,7 @@
   });
   G.from('.fleet__row > li', { y: 120, rotate: (i) => (i % 2 ? 8 : -8), opacity: 0, stagger: 0.06, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.fleet', start: 'top 70%' } });
 
-  // flight profiles: the plane flies the path as you scroll, its leg lights up
+  // career line (and the e-plane diagram): the marker runs the path as you scroll, its stage lights up
   $$('[data-fp], [data-dia="flight"]').forEach((fig) => {
     const path = fig.querySelector('[data-path]'), plane = fig.querySelector('[data-plane]');
     const L = path.getTotalLength(), legs = $$('.leg', fig), cards = $$('.fp__leg', fig);
@@ -264,10 +233,6 @@
       : { trigger: fig, start: 'top 78%', end: 'bottom 45%', scrub: 0.8, onUpdate: (s) => fly(s.progress) });
   });
 
-  // the moments timeline has its own little plane
-  const trail = document.querySelector('.contrail');
-  if (trail) G.to('.contrail__plane', { y: () => trail.offsetHeight - 54, ease: 'none', scrollTrigger: { trigger: trail, start: 'top 55%', end: 'bottom 55%', scrub: 0.5, invalidateOnRefresh: true } });
-
   // lanyards drop onto the rail, then swing with the scroll and the pointer
   $$('[data-rail]').forEach((rail) => {
     const badges = $$('.badge', rail);
@@ -284,9 +249,10 @@
     }));
   });
 
-  // approach cards fan in; passes and photos drop in with a tilt
+  // approach cards fan in; trips and logos rise in
   G.utils.toArray('.steps').forEach((s) => G.from($$('.step-card', s), { y: 160, rotate: (i) => [-12, 9, -7][i], ease: 'none', stagger: 0.1, scrollTrigger: { trigger: s, start: 'top 100%', end: 'top 45%', scrub: 1 } }));
-  G.utils.toArray('.pass__grid').forEach((g) => G.from($$('.pass', g), { y: 110, rotation: () => G.utils.random(-14, 14), opacity: 0, duration: 1, ease: 'back.out(1.4)', stagger: { each: 0.05, from: 'random' }, scrollTrigger: { trigger: g, start: 'top 80%' } }));
+  G.utils.toArray('.trips__grid').forEach((g) => G.from($$('.trip', g), { y: 60, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.04, scrollTrigger: { trigger: g, start: 'top 80%' } }));
+  G.utils.toArray('.logos').forEach((g) => G.from($$('li', g), { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: g, start: 'top 88%' } }));
   G.utils.toArray('.flips').forEach((g) => G.from($$('.flip', g), { y: 80, rotateY: -50, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: g, start: 'top 82%' } }));
   G.utils.toArray('.dia svg').forEach((s) => G.from(s, { scale: 0.92, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 85%' } }));
   $$('.draw').forEach((d) => G.fromTo(d, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: d.closest('figure'), start: 'top 75%', end: 'bottom 60%', scrub: true } }));
