@@ -1,12 +1,20 @@
 # mpirnia.com
 
-Website of Dr. Mehrdad Pirnia, University of Waterloo. A static site: plain HTML, CSS and JavaScript, served by GitHub Pages.
+Website of Dr. Mehrdad Pirnia's lab at the University of Waterloo. A static site: plain HTML, CSS and JavaScript, served by GitHub Pages.
 
-The home page is a live research map. Dr. Pirnia is at the centre with the five research areas around him, each with a one-line description (`TAG` in `scripts/build.py`); these always show. Each area's projects, people and partners are laid out around it but hidden as faint dots. A soft spotlight follows the pointer and reveals whatever is under it (on a phone it sweeps down the map as you scroll), hovering an area sphere reveals all of its own, and the Show all details switch reveals everything. Anything revealed can be clicked for its details. On screens without room for every name, a face is captioned when it is nearest the spotlight or hovered.
+The site tells his career as a flight: a home page with the lab's projects and crew, a journey page built from his LinkedIn posts (a flight profile of his career, dated moments, boarding passes for trips, the people he met), a page for each project, the team, publications and teaching.
+
+## Pages
+
+- `index.html`: home. Hero, the nine projects as flip cards, the flight profile, photos, the crew on lanyard badges, latest papers.
+- `journey.html`: the career in seven legs, 31 moments with filters, trips, people met, media.
+- `projects.html` and `projects/<slug>.html`: one page per project, with an interactive diagram, findings, photos, people, partners and papers.
+- `team.html`, `publications.html`, `teaching.html`.
+- `research/*.html`: the old research pages, now redirects to the matching project page.
 
 ## Editing
 
-Every page is generated from the files in `data/`. Change the data, then rebuild:
+Every page is generated from the files in `data/`. Change the data, then rebuild (Python 3.12 or newer):
 
 ```
 python3 scripts/build.py
@@ -14,11 +22,13 @@ python3 scripts/build.py
 
 - `data/people.json`: team members (role, years, topic, research areas, photo).
 - `data/publications.json`: every publication. The weekly update appends to it; you can also edit it by hand.
-- Page text, research themes and the links between areas: `scripts/build.py`.
+- `data/projects.json`: the projects (title, question, approach, findings, photos, people, partners, which papers belong to each).
+- `data/journey.json`: the flight profile, moments, trips, people met and media, taken from his LinkedIn posts.
+- Page layout and the diagrams: `scripts/build.py`. Styles: `css/site.css`. Motion: `js/site.js` (GSAP, ScrollTrigger and Lenis, in `js/vendor`).
 
 ### Adding a photo
 
-Save a square photo as `img/people/<name>.webp`, set `"photo": "<name>"` for that person in `data/people.json`, and rebuild. Nine people have no photo yet and show their initials.
+People: save a square photo as `img/people/<name>.webp`, set `"photo": "<name>"` for that person in `data/people.json`, and rebuild. Moments and projects: save a WebP in `img/moments/` and name it in `data/journey.json` or `data/projects.json`.
 
 ## Publications update themselves
 
@@ -34,3 +44,10 @@ Papers with Dr. Pirnia go on the publications page and the research pages. A mem
 ## Publishing
 
 Settings, Pages, Build and deployment: Source "Deploy from a branch", branch `main`, folder `/ (root)`. The site then lives at https://chirag300.github.io/Mpirnia_web/ (GitHub Pages needs the repository to be public, or a GitHub Pro account for a private one). To use mpirnia.com, enter it under Custom domain and point the domain's DNS at GitHub Pages.
+
+## Credits
+
+- Poppins by Indian Type Foundry, SIL Open Font License, self-hosted in `fonts/`.
+- 3D objects in `img/3d/` from Microsoft Fluent Emoji, MIT License.
+- GSAP and ScrollTrigger (GreenSock standard license, free for all uses) and Lenis (MIT), in `js/vendor/`.
+- Photographs from Dr. Pirnia's LinkedIn posts, the University of Waterloo and Waterloo News, used with his permission.
