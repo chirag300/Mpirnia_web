@@ -578,8 +578,8 @@ html.js:not(.still) [data-reveal]:not(.in) { opacity: 0; transform: translateY(3
   .flips { grid-template-columns: minmax(0, 1fr); }
   .trip { padding: var(--space-md); }
   .trip__city { font-size: 1.3rem; }
-  .logos { gap: var(--space-lg) var(--space-xl); }
-  .logo { height: 34px; }
+  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+  .logo { height: 34px; max-width: 100%; object-fit: contain; object-position: left center; }
   .logos__a--seal .logo { height: 56px; }
   .fp__svg .leg text { display: none; }
 }
