@@ -71,7 +71,7 @@ def find_author(name):
 
 def at_uw(w, author):
     """True when this author is listed with a University of Waterloo affiliation on this work."""
-    return any(a['author']['id'].endswith(author) and any(i.get('ror') == UW for i in a.get('institutions', [])) for a in w.get('authorships', []))
+    return any((a['author'].get('id') or '').endswith(author) and any(i.get('ror') == UW for i in a.get('institutions', [])) for a in w.get('authorships', []))
 
 
 def scholar(today):
