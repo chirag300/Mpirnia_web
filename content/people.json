@@ -130,6 +130,11 @@
    ],
    "keys": [
     "Verdugo"
+   ],
+   "keep": [
+    "current",
+    "role",
+    "years"
    ]
   },
   {

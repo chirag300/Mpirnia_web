@@ -1,49 +1,90 @@
-# mpirnia.com
+# Pirnia Lab website
 
-Website of Dr. Mehrdad Pirnia's lab at the University of Waterloo. A static site: plain HTML, CSS and JavaScript, served by GitHub Pages.
+Website of Dr. Mehrdad Pirnia's lab at the University of Waterloo, live at https://chirag300.github.io/Mpirnia_web/. A static site built by a small Python script and published by GitHub Pages.
 
-A home page with his expertise, the places he has worked, the projects by field and the team; a journey page built from his LinkedIn posts (his career path, dated moments, trips and the people he met); a page for each project; the team, publications and teaching.
+**The site updates from his CV.** Upload a new CV and the site rebuilds itself in about two minutes: new students, graduations, papers, talks, grants, his title and a News section on the home page all come from it. Every Monday it also picks up new papers from Google Scholar and OpenAlex.
 
-## Pages
+## Updating the site (no coding)
 
-- `index.html`: home. Hero with the Waterloo logo, expertise and numbers, logos of where he has worked, the projects as flip cards, the career line, photos, the team on lanyard badges, latest papers.
-- `journey.html`: the career in seven stages, the moments from his posts with filters, trips, people met, media.
-- `projects.html` and `projects/<slug>.html`: one page per project, with an interactive diagram, findings, photos, people, partners and papers.
-- `team.html`, `publications.html`, `teaching.html`.
-- `research/*.html`: the old research pages, now redirects to the matching project page.
+1. Save the CV as a PDF named `cv.pdf`. **Use a public version:** this repository is public, so take out the phone number, the references and anything else that should not be online.
+2. On GitHub, open the `content` folder, click **Add file → Upload files**, drop `cv.pdf` in, and click **Commit changes**. It replaces the old one.
+3. Wait about two minutes. The **Actions** tab shows the run, "Build and publish the site"; a green tick means the site is updated.
 
-## Editing
+If the run shows a red cross, nothing changed on the live site: usually the new CV's layout confused the reader (see "What the CV reader expects"). Send Chirag the link to the run.
 
-Every page is generated from the files in `data/`. Change the data, then rebuild (Python 3.12 or newer):
+### What comes from the CV
+
+| On the site | From the CV section |
+|---|---|
+| Team page: who is current, alumni, years, topics, co-supervisors | HQP training (postdocs, PhD, MASc, undergraduate researchers) |
+| Home page News | people who joined or graduated, new journal papers, new grants |
+| Publications | published journal papers, book chapters, pedagogical and conference papers, technical reports (any the site does not have yet) |
+| Talks | invited presentations and seminars |
+| Research funding (projects page) | funding, awarded grants only |
+| His title on the home page | current position |
+
+Submitted and under-review papers, grant applications, reviewing service, references and contact details are never read.
+
+### What stays hand-written
+
+The project write-ups (`content/projects.json`), the journey page (`content/journey.json`), the course list and the photos. Edit those files on GitHub with the pencil icon, or ask Chirag.
+
+### Photos of new people
+
+Save a square photo as `img/people/<first-last>.webp` (for example `img/people/maxwell-lou.webp`) and upload it. The team page picks it up on the next build; people without a photo get their initials.
+
+### When the CV is out of date for someone
+
+The CV is the source of truth for people. If the site should say something different for a person (for example a defence that happened after the CV was written), add a `keep` list to that person in `content/people.json` naming the fields the CV must not change:
+
+```json
+"keep": ["current", "role", "years"]
+```
+
+## Forking and staying in sync
+
+The repository is split so that a fork can take Chirag's later improvements without conflicts:
+
+- **His content** lives in `content/` (the CV and the JSON files) and `img/`.
+- **The template** is everything else: `scripts/`, `css/`, `js/`, `fonts/` and `.github/workflows/`.
+- The built pages are never committed; GitHub Actions builds them on every push. So the fork and the original never edit the same files.
+
+### For Dr. Pirnia: making the fork
+
+1. Sign in to GitHub, open https://github.com/chirag300/Mpirnia_web and click **Fork**, then **Create fork**.
+2. In the fork, open the **Actions** tab and click **I understand my workflows, go ahead and enable them**.
+3. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+4. Upload the CV as above. The site goes live at `https://<your-username>.github.io/Mpirnia_web/`. A custom domain such as mpirnia.com goes under Settings → Pages → Custom domain.
+
+### For Dr. Pirnia: getting Chirag's updates
+
+On the fork's main page, click **Sync fork → Update branch**. The site rebuilds with the new code and your own content. Because you only change `content/` and `img/`, and Chirag only changes the template, there is nothing to merge by hand.
+
+### For Chirag: the one rule
+
+After the fork exists, change only the template files upstream. If you edit `content/` or `img/` here as well, the professor's **Sync fork** can stop with a conflict. Content changes for his site go into his fork (as a pull request to it, if he adds you).
+
+A simpler alternative to a fork: **Settings → Collaborators → Add people** to give him write access here, or **Settings → Transfer** to move the repository to his account. Either way there is only one copy to keep up to date.
+
+## For developers
+
+Build locally with Python 3.12 or newer:
 
 ```
-python3 scripts/build.py
+pip install pdfplumber                  # only to read a CV
+python3 scripts/read_cv.py content/cv.pdf   # writes content/cv.json
+python3 scripts/build.py                # writes the site to _site/
+python3 -m http.server -d _site
 ```
 
-- `data/people.json`: team members (role, years, topic, research areas, photo).
-- `data/publications.json`: every publication. The weekly update appends to it; you can also edit it by hand.
-- `data/projects.json`: the projects (field, title, question, approach, findings, photos, people, partners, which papers belong to each).
-- `data/journey.json`: the career stages, moments, trips, people met and media, taken from his LinkedIn posts.
-- Page layout and the diagrams: `scripts/build.py`. Styles: `css/site.css`. Motion: `js/site.js` (GSAP, ScrollTrigger and Lenis, in `js/vendor`).
+- `scripts/read_cv.py` reads the CV's sections by their headings in the left column and writes `content/cv.json`. `content/cv.json` is committed, so the site builds without the PDF; when `content/cv.pdf` exists, the workflow reads it again on every build. `python3 scripts/read_cv.py --selftest` checks the parser.
+- `scripts/build.py` merges `content/cv.json` with the hand-written files and writes every page. Curated wording wins while it says the same thing as the CV; the CV wins on dates, roles and who is current.
+- `scripts/update_publications.py` fetches new papers from OpenAlex and Google Scholar at build time. Papers with Dr. Pirnia go on the publications page; a member's other papers show on their team entry. If a member is matched to the wrong OpenAlex profile, add `"openalex": "A..."` to that person in `content/people.json`.
+- `.github/workflows/site.yml` runs on every push to `main`, every Monday, and on demand (Actions → Build and publish the site → Run workflow). It reads the CV, fetches papers, builds and deploys to Pages. It never commits, which keeps forks clean.
 
-### Adding a photo
+### What the CV reader expects
 
-People: save a square photo as `img/people/<name>.webp`, set `"photo": "<name>"` for that person in `data/people.json`, and rebuild. Moments and projects: save a WebP in `img/moments/` and name it in `data/journey.json` or `data/projects.json`.
-
-## Publications update themselves
-
-`.github/workflows/update-publications.yml` runs every Monday, and on demand from the Actions tab (Run workflow). It:
-
-1. reads OpenAlex for Dr. Pirnia and for every person in `data/people.json`,
-2. reads Dr. Pirnia's Google Scholar profile when Google allows it (Scholar often blocks automated reads; OpenAlex covers the rest),
-3. adds anything new to `data/publications.json`, tagged "New from sync" for 90 days,
-4. rebuilds the pages and commits the change, which republishes the site.
-
-Papers with Dr. Pirnia go on the publications page and the research pages. A member's other papers show on their entry on the team page. If a member is matched to the wrong OpenAlex profile, add `"openalex": "A..."` (their OpenAlex author id) to that person in `data/people.json`.
-
-## Publishing
-
-Settings, Pages, Build and deployment: Source "Deploy from a branch", branch `main`, folder `/ (root)`. The site then lives at https://chirag300.github.io/Mpirnia_web/ (GitHub Pages needs the repository to be public, or a GitHub Pro account for a private one). To use mpirnia.com, enter it under Custom domain and point the domain's DNS at GitHub Pages.
+Section headings in bold capitals in the left margin, as in the current CV. The reader knows a section by a word in its heading: POSITION, JOURNAL, BOOK, PEDAGOGICAL, CONFERENCE, REPORT, PRESENTATION (or TALK, SEMINAR), FUNDING (or GRANT) and HQP (or SUPERVISION, TRAINING). Headings with REVIEW in them are skipped. Each journal paper starts with J1, J2 and so on; each person's line ends with their dates (for example `Sep 2022 - present`). A section with a heading it does not know is skipped.
 
 ## Credits
 

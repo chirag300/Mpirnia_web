@@ -1,0 +1,58 @@
+name: Build and publish the site
+
+# Runs when anything is pushed to main (for example a new content/cv.pdf), every Monday for new
+# publications, and from the Actions tab ("Run workflow"). Nothing is committed back to the repository:
+# the pages are built here and published straight to GitHub Pages, so a fork can sync without conflicts.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 11 * * 1" # Mondays, 6 am in Waterloo (EST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the PDF reader (and the Google Scholar client, best effort)
+        run: |
+          pip install pdfplumber
+          pip install scholarly || true
+      - name: Read the CV
+        if: hashFiles('content/cv.pdf') != ''
+        run: |
+          python scripts/read_cv.py --selftest
+          python scripts/read_cv.py  # a CV it cannot read stops the run, so the live site stays as it was
+      - name: Look for new publications on Google Scholar and OpenAlex
+        run: |
+          python scripts/update_publications.py --selftest
+          python scripts/update_publications.py || echo "::warning title=Publications not refreshed::The publication sync failed, so the site keeps content/publications.json."
+      - name: Build the pages
+        run: python scripts/build.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,1306 @@
+{
+ "read": "2026-12-22",
+ "source": "cv.pdf",
+ "positions": [
+  {
+   "org": "University of Waterloo",
+   "title": "Associate Professor",
+   "unit": "Department of Management Science and Engineering",
+   "start": 2015
+  },
+  {
+   "org": "Waterloo Institute for Sustainable Aeronautics",
+   "title": "Associate Director - Environmental Pillar",
+   "unit": "",
+   "start": 2025
+  }
+ ],
+ "hqp_counts": {
+  "Undergrad": 19,
+  "Masters": 6,
+  "PhD": 7,
+  "PDF": 5
+ },
+ "people": [
+  {
+   "name": "Chirag Seth",
+   "group": "phd",
+   "role": "PhD Candidate",
+   "program": "",
+   "start": "2026-01",
+   "end": null,
+   "topic": "Learning-based models for Fault Detection and Diagnosis of HVAC Units",
+   "cosup": ""
+  },
+  {
+   "name": "Fei Zhang",
+   "group": "phd",
+   "role": "PhD Candidate",
+   "program": "",
+   "start": "2025-09",
+   "end": null,
+   "topic": "Inverse Optimization in Sustainable Energy Systems",
+   "cosup": ""
+  },
+  {
+   "name": "Pablo Verdugo Rivadeneira",
+   "group": "phd",
+   "role": "PhD Candidate",
+   "program": "",
+   "start": "2022-09",
+   "end": null,
+   "topic": "Aviation electrification - eplanes & airport microgrids",
+   "cosup": "Dr. Claudio Canizares"
+  },
+  {
+   "name": "Fuat Can Beylunioğlu",
+   "group": "phd",
+   "role": "PhD Candidate",
+   "program": "",
+   "start": "2020-09",
+   "end": "2025-09",
+   "topic": "Explainable Neural Networks for energy systems",
+   "cosup": "Dr. Robert Duimering"
+  },
+  {
+   "name": "Marzieh Mozafari",
+   "group": "phd",
+   "role": "PhD Candidate - ON LEAVE",
+   "program": "",
+   "start": "2023-09",
+   "end": "2024-09",
+   "topic": "Bilevel programming models for multimodal transportation systems",
+   "cosup": ""
+  },
+  {
+   "name": "Enrique Vera",
+   "group": "phd",
+   "role": "PhD",
+   "program": "",
+   "start": "2018",
+   "end": "2023",
+   "topic": "GIS-based stochastic models for planning multi micro-grids",
+   "cosup": "Dr. Claudio Canizares"
+  },
+  {
+   "name": "Carlos Ceja Espinosa",
+   "group": "phd",
+   "role": "PhD",
+   "program": "",
+   "start": "2018",
+   "end": "2023",
+   "topic": "Distributed optimization for the operations of coordinated microgrids",
+   "cosup": "Dr. Claudio Canizares"
+  },
+  {
+   "name": "Joshua Aivin",
+   "group": "masc",
+   "role": "",
+   "program": "",
+   "start": "2025-09",
+   "end": null,
+   "topic": "Learning-based Energy Management Systems for Airports with Electric Planes",
+   "cosup": ""
+  },
+  {
+   "name": "Aamer Akhand",
+   "group": "masc",
+   "role": "MASc",
+   "program": "",
+   "start": "2024-05",
+   "end": null,
+   "topic": "Socio-techno-economic Analysis of Hydrogen Systems in Electric and Transportation Systems",
+   "cosup": "Dr. XiaYu Wu"
+  },
+  {
+   "name": "Chirag Seth",
+   "group": "masc",
+   "role": "MASc",
+   "program": "",
+   "start": "2024-05",
+   "end": "2025-09",
+   "topic": "Reinforcement Learning models for IoT-based supply chain systems",
+   "cosup": "Dr. Jim Bookbinder"
+  },
+  {
+   "name": "Ali Rafiee",
+   "group": "masc",
+   "role": "MASc",
+   "program": "",
+   "start": "2020",
+   "end": "2022",
+   "topic": "Inverse optimization for characterizing energy models",
+   "cosup": "Dr. Michael Pavlin"
+  },
+  {
+   "name": "Amir Lotfi",
+   "group": "masc",
+   "role": "MASc",
+   "program": "",
+   "start": "2020",
+   "end": "2022",
+   "topic": "Constraint-guided machine learning for energy systems",
+   "cosup": ""
+  },
+  {
+   "name": "Menna Khaled",
+   "group": "masc",
+   "role": "MASc",
+   "program": "",
+   "start": "2019",
+   "end": "2021",
+   "topic": "Impact of pandemic on electricity markets",
+   "cosup": ""
+  },
+  {
+   "name": "Elham Soufiani",
+   "group": "pdf",
+   "role": "PDF",
+   "program": "",
+   "start": "2026-02",
+   "end": null,
+   "topic": "Developing Stochastic and Optimization Models for Regional Aviation Electrification",
+   "cosup": ""
+  },
+  {
+   "name": "Ali Keyvandarian",
+   "group": "pdf",
+   "role": "PDF",
+   "program": "",
+   "start": "2023-09",
+   "end": "2024-12",
+   "topic": "IoT-based supply chain for persihable produce",
+   "cosup": ""
+  },
+  {
+   "name": "Maria Hanna",
+   "group": "pdf",
+   "role": "PDF",
+   "program": "",
+   "start": "2023-07",
+   "end": "2024-07",
+   "topic": "Aviation electrification for regional flights",
+   "cosup": "Dr. Claudio Canizares"
+  },
+  {
+   "name": "Shahab Pirnia",
+   "group": "pdf",
+   "role": "PDF",
+   "program": "",
+   "start": "2023-07",
+   "end": "2024-07",
+   "topic": "Electric Planes for Tourism",
+   "cosup": "Dr. Daniel Scott"
+  },
+  {
+   "name": "Hassan Shavandi",
+   "group": "pdf",
+   "role": "PDF",
+   "program": "",
+   "start": "2018",
+   "end": "2019",
+   "topic": "Non-convex pricing in electricity markets",
+   "cosup": ""
+  },
+  {
+   "name": "Maxwell Lou",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2026-01",
+   "end": "2026-04",
+   "topic": "ML-based Power System Planning",
+   "cosup": ""
+  },
+  {
+   "name": "Sharon Gupta",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2026-01",
+   "end": "2026-04",
+   "topic": "Forecasting SoH of Electric Plan Batteries",
+   "cosup": ""
+  },
+  {
+   "name": "EliKa Forrokhi",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2026-01",
+   "end": "2026-04",
+   "topic": "Designing Website for the Electric Plane Project",
+   "cosup": ""
+  },
+  {
+   "name": "Nancy Zhu",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2025-09",
+   "end": "2025-12",
+   "topic": "Survey on Electric Plane Readiness",
+   "cosup": ""
+  },
+  {
+   "name": "Bennie Singer",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2025-09",
+   "end": "2025-12",
+   "topic": "Network Models for Regional Electric Aviation",
+   "cosup": ""
+  },
+  {
+   "name": "Benjamin Fogerty",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2025-05",
+   "end": "2025-08",
+   "topic": "AI for Energy Systems",
+   "cosup": ""
+  },
+  {
+   "name": "Hongyi XU",
+   "group": "ura",
+   "role": "",
+   "program": "MITACS-Globalink",
+   "start": "2025-06",
+   "end": "2025-08",
+   "topic": "Microgrids for aviation electrification",
+   "cosup": ""
+  },
+  {
+   "name": "Roshan Karthik",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2025-05",
+   "end": "2025-08",
+   "topic": "Electric Plane Battery Performance During Idle Periods",
+   "cosup": ""
+  },
+  {
+   "name": "David Lu",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2025-01",
+   "end": "2025-04",
+   "topic": "Desiging Back-End for Second E-Plane",
+   "cosup": ""
+  },
+  {
+   "name": "Srinjoy Chatterjee",
+   "group": "ura",
+   "role": "",
+   "program": "MITACS-Globalink",
+   "start": "2022-05",
+   "end": "2022-08",
+   "topic": "IoT-based supply chain for perishable produce",
+   "cosup": ""
+  },
+  {
+   "name": "Joshua Aivin",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2024-05",
+   "end": "2024-12",
+   "topic": "Studying the viability of electric planes for Canadian skies",
+   "cosup": ""
+  },
+  {
+   "name": "Nathan Lu",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2024-05",
+   "end": "2024-12",
+   "topic": "Identification of e-plane flight stages using ML",
+   "cosup": ""
+  },
+  {
+   "name": "Fei Zhang",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2024-05",
+   "end": "2024-12",
+   "topic": "ML-based classification of products for cross-docking vs warehousing",
+   "cosup": ""
+  },
+  {
+   "name": "Claudia De Fazio",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2023-09",
+   "end": "2023-12",
+   "topic": "Analysing flight paths for electrification",
+   "cosup": ""
+  },
+  {
+   "name": "Carter Ibach",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2023-05",
+   "end": "2023-09",
+   "topic": "Analysing flight paths for electrification",
+   "cosup": ""
+  },
+  {
+   "name": "Mateo Alvarez",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2021-05",
+   "end": "2021-08",
+   "topic": "Contribution of storage capacity for GHG reduction",
+   "cosup": ""
+  },
+  {
+   "name": "Paul Chen",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2021-01",
+   "end": "2021-05",
+   "topic": "Simulation models for Tesla PowerWall role in system reliability",
+   "cosup": ""
+  },
+  {
+   "name": "Sophia Stupalo",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2021-01",
+   "end": "2021-05",
+   "topic": "R-Shiny platform for analysis of engineering attributes",
+   "cosup": ""
+  },
+  {
+   "name": "Jasmin Zhou",
+   "group": "ura",
+   "role": "",
+   "program": "",
+   "start": "2020-01",
+   "end": "2020-05",
+   "topic": "Reinforcement learning in energy management systems",
+   "cosup": ""
+  }
+ ],
+ "publications": [
+  {
+   "type": "journal",
+   "authors": "H. Shavandi, M. Pirnia, D. Fuller",
+   "title": "Chance constrained models for the operation of electric storage in energy and reserve markets with uncertainty in wind power",
+   "venue": "Electric Power Systems Research",
+   "year": 2026,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "A. Keyvandarian, M. Pirnia, D. Scott",
+   "title": "Robust Optimal Design of Sustainable Aviation Fuel Supply Chain",
+   "venue": "Computers and Industrial Engineering",
+   "year": 2026,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "P. Verdugo, C. Canizares, M. Pirnia",
+   "title": "Modeling and Energy Management of Hangar Thermo-electrical Microgrid for Electric Plane Charging Considering Multiple Zones and Resources",
+   "venue": "Applied Energy Journal",
+   "year": 2025,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "P. Verdugo, M. Pirnia, C. Canizares",
+   "title": "Physics-Based Reinforcement Learning Framework for Energy Management of Airport Thermo-Electrical Microgrids",
+   "venue": "IEEE Transactions on Smart Grids",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "P. Verdugo, C. Canizares, M. Pirnia",
+   "title": "Modeling and Optimal Operation of Sustainable Thermoelectric Microgrids with Phase-Change Material Thermal System",
+   "venue": "Sustainable Energy, Grids and Networks",
+   "year": 2025,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "J. Schipper, V. Bathini, R. Mukhedkar, N. Watson, M. Pirnia, N. Nair, J. Watson",
+   "title": "Steady-state power system analysis revisited for hybrid AC-DC grids",
+   "venue": "Renewable and Sustainable Energy reviews",
+   "year": 2025,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "C. Seth, M. Pirnia, J. Bookbinder",
+   "title": "IoT-based Fresh Produce Supply Chain Under Uncertainty: An Adaptive Optimization Framework",
+   "venue": "Annals of Operations Research",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "M. Hanna, M. Pirnia, C. Canizares",
+   "title": "Electric Planes: Optimal Routing and Fleet Assignment for Domestic Flights",
+   "venue": "IEEE Transactions on Transportation Electrification",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "C. De Fazio, M. Pirnia, D. Scott",
+   "title": "Towards Sustainable Transportation: An Optimization Model for Electric Plane and High Speed Rail Integration",
+   "venue": "International Journal of Transportation Research - Part C",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "J. Eivin, M. Pirnia, C. Ibach, S. Pirnia, D. Scott",
+   "title": "Electric Aviation: Potentials in Emission and Cost Savings for Canadian Skies, under Different Policy Outlooks",
+   "venue": "Journal of Air Transport Management",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "A. Biswal, M. Pirnia, P. Parker",
+   "title": "ML-based Classification of Electric Plane Flight Stages to Optimize Operation",
+   "venue": "IEEE Transactions on Transportation Electrification",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, R. Duimering",
+   "title": "Partially-Supervised Neural Network Model For Quadratic Multiparametric Programming",
+   "venue": "Computers and Operations Research",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, R. Duimering",
+   "title": "A Neural Network Framework for Discovering Closed-Form Solutions to Quadratic Programs with Linear Constraints",
+   "venue": "Informs Journal on Computing",
+   "year": 2025,
+   "status": "submitted"
+  },
+  {
+   "type": "journal",
+   "authors": "E. Vera, C. Canizares, M. Pirnia",
+   "title": "Geographic-Information-based Stochastic Optimization Model for Multi-Microgrid Planning",
+   "venue": "Applied Energy Journal",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "C. Espinosa, M. Pirnia, C. Canizares",
+   "title": "An Affine Arithmetic-Based Energy Management System for Cooperative Multi-Microgrid Networks",
+   "venue": "IEEE Transaction on Smart Grids",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "E. Vera, C. Canizares, M. Pirnia, T.P. Guedes, J.D. Melo",
+   "title": "Two-Stage Stochastic Optimization Model for Multi-Microgrid Planning",
+   "venue": "IEEE Transaction on Smart Grids",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "J.D. Fuller, M. Pirnia",
+   "title": "Nonconvex Multicommodity Near Equilibrium Models",
+   "venue": "Operations Research Perspectives",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "A. Lotfi, M. Pirnia",
+   "title": "Constraint-Guided Deep Neural Network for Solving Optimal Power Flow",
+   "venue": "Electric Power Systems Research",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "M. Pirnia, M. Elsarague, F.C. Beylunioglu, J. Nathwani",
+   "title": "Impact of Covid-19 on Ontario’s Electricity Market: Demand, Energy Supply, Emission",
+   "venue": "The Electricity Journal",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "E. Vera, C. Canizares, M. Pirnia",
+   "title": "Renewable Energy Integration in Canadian Remote Community Microgrids: The Feasibility of Hydrogen and Gas Generation",
+   "venue": "IEEE Electrification Magazine",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "H. Shavandi, M. Pirnia, J.D. Fuller",
+   "title": "Extended Opportunity Cost Model to Find Near Equilibrium Electricity Prices Under Non-convexities",
+   "venue": "Applied Energy Journal",
+   "year": 2019,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "P.A. Lipka, C. Campaigne, M. Pirnia, R.P. O’Neill, S. Oren",
+   "title": "Constructing Transmission Line Current Constraints for the IEEE and Polish Systems",
+   "venue": "Energy Systems",
+   "year": 2017,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "M. Pirnia, C. Canizares, K. Bhattacharya and A. Vaccaro",
+   "title": "A Novel Affine Arithmetic Method to Solve Optimal Power Flow Problems with Uncertainties",
+   "venue": "IEEE Transactions on Power Systems",
+   "year": 2014,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "M. Pirnia, C. Canizares and K. Bhattacharya",
+   "title": "Revisiting the Power Flow Problem Based on a Mixed Complementarity Formulation Approach",
+   "venue": "IET Proc. Generation, Transmission & Distribution",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "M. Pirnia, J. Nathwani and J.D. Fuller",
+   "title": "Ontario Feed-in-Tariffs: System Planning Implications and Impacts on Social Welfare",
+   "venue": "The Electricity Journal",
+   "year": 2011,
+   "status": "published"
+  },
+  {
+   "type": "journal",
+   "authors": "M. Pavlin, M. Pirnia, F. Zhang",
+   "title": "Structural Analysis of Linearly Constrained Auction Outcomes: Applications to Electricity Markets",
+   "venue": "Operations Research",
+   "year": null,
+   "status": "working"
+  },
+  {
+   "type": "journal",
+   "authors": "A. Akhand, M. Pirnia, XiaoYu Wu",
+   "title": "Sutainable Hydrogen solutions for Aviation Systems",
+   "venue": "tbd",
+   "year": null,
+   "status": "working"
+  },
+  {
+   "type": "journal",
+   "authors": "C, Seth, M. Pirnia, J. Bookbinder",
+   "title": "Hybrid Intelligent Transportation Systems with Reinforcement Learning for Fresh Produce",
+   "venue": "Transportation Science and Logistics",
+   "year": 2025,
+   "status": "working"
+  },
+  {
+   "type": "journal",
+   "authors": "S. Chatterjee, M. Pirnia, A. Lotfi, K. Malek, Q. Wang",
+   "title": "Data-Driven Prediction of Shelf-Life Decay Rate in IoT-based Perishable Produce Logistics",
+   "venue": "International Journal of Production Research",
+   "year": null,
+   "status": "working"
+  },
+  {
+   "type": "book",
+   "authors": "N.M. Fraser, E. Jewkes, M. Pirnia, K. Schmitt",
+   "title": "Engineering Economics: Financial Decision Making for Engineers",
+   "venue": "6th and 7th Editions, Pearson Education Canada",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "H. Shavandi, M. Pirnia, J.D. Fuller",
+   "title": "An Efficient Data Driven Model for Generation Expansion Planning with Short Term Operational Constraints",
+   "venue": "IEEE Power and Energy System General Meeting",
+   "year": 2025,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, R. Duimering",
+   "title": "An Explainable Neural Network Model for DC-OPF Problem with Global Guarantees",
+   "venue": "Canadian Operational Research Society, London, Ontario",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, S. Chatterjee",
+   "title": "Optimal Operation of Distributed Energy Storage for improving Reliability, Emission, Profitability",
+   "venue": "Institute of Industrial & Systems Engineers (IISE)",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, R. Duimering, V. Ganesh",
+   "title": "Robust Training for ML Boosted AC-Optimal Power Flow",
+   "venue": "AAAI Conference on Artificial Intelligence",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "C. Espinosa, M. Pirnia, C. Canizares",
+   "title": "A privacy Preserving Energy Management System for Cooperative Multiple Microgrids",
+   "venue": "11th Bulk Power Systems Dynamics and Control Symposium – IREP, Banff",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "E. Vera, C. Canizares, M. Pirnia",
+   "title": "Integration of Renewable Energy Sources for Low Emission Microgrids in Canadian Remote Communities",
+   "venue": "11th Bulk Power Systems Dynamics and Control Symposium – IREP, Banff",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "A. Lotfi, M. Pirnia",
+   "title": "Constraint-Guided Deep Neural Network for Solving Optimal Power Flow",
+   "venue": "Power Systems Computations Conference (PSCC), Porto",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "M. Pirnia, C. Canizares, K. Bhattacharya and A. Vaccaro",
+   "title": "An Affine Arithmetic Approach for Microgrid Dispatch with Variable Generation and Load",
+   "venue": "Power Systems Computations Conference (PSCC), Wroclaw, Poland",
+   "year": 2014,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "M. Pirnia, C. Canizares, K. Bhattacharya and A. Vaccaro",
+   "title": "An Affine Arithmetic Method to Solve the Stochastic Power Flow Problem Based on a Mixed Complementarity Formulation",
+   "venue": "IEEE PES Annual General Meeting, San Diego, USA",
+   "year": 2012,
+   "status": "published"
+  },
+  {
+   "type": "conference",
+   "authors": "M. Pirnia, J.D. Fuller",
+   "title": "A Mixed Integer Non-linear Program for Electric Generation Expansion with Energy and Capacity Pricing",
+   "venue": "IEEE PES Annual General Meeting, Minneapolis, USA",
+   "year": 2010,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "M. Pirnia, F.C. Beylunioglu",
+   "title": "A Data-Driven Approach for Estimating System Impact of Tesla Powerwalls on Reliability and Profitability",
+   "venue": "Technical Report to NRStor Inc",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "M. Pirnia, F.C. Beylunioglu",
+   "title": "Tesla PowerWall and GHG Reduction: A Case Sudty in Ontario",
+   "venue": "Technical Report to NRStor Inc",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "E. Vera, C. Canizares, M. Pirnia",
+   "title": "Electrification of Canadian Northern Communities, Using Low Emission Microgrids",
+   "venue": "Energy Modelling Initiative, Virtual",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "P. Lipka, R. O’Neil, S. Oren, A. Castillo, M. Pirnia, C. Campaigne",
+   "title": "Optimal Transmission Switching Using the IV-ACOPF Linearization",
+   "venue": "Federal Energy Regulatory Commission, Washington, DC, USA",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "C. Campaigne, P. Lipka, M. Pirnia, R. O’Neil, S. Oren",
+   "title": "A Computational Study of Linear Approximations to the Convex Constraints in the Iterative Linear IV-ACOPF Formulation",
+   "venue": "Federal Energy Regulatory Commission, Washington, DC, USA",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "M. Pirnia, R. O’Neil, P. Lipka and C. Campaigne",
+   "title": "Testing Step-size Limits for Solving the Linearized Current Voltage AC Optimal Power Flow",
+   "venue": "Federal Energy Regulatory Commission, Washington, DC, USA",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "report",
+   "authors": "M. Pirnia, J. Nathwani",
+   "title": "Summary Report: Nuclear Power in Society",
+   "venue": "Council for Clean and Reliable Electricity, Ottawa, Canada",
+   "year": 2009,
+   "status": "published"
+  },
+  {
+   "type": "pedagogical",
+   "authors": "M. Pirnia",
+   "title": "A bottom -up approach to measure graduate attributes",
+   "venue": "Canadian Engineering Education Association”, Canadian Engineering Education Association, Ottawa",
+   "year": 2017,
+   "status": "published"
+  },
+  {
+   "type": "pedagogical",
+   "authors": "M. Pirnia, A. Milne, D. Wright, R. Al-Hammoud, J. Grove",
+   "title": "Three Quarters of a Loop: Co-op Work Term Evaluations and Work Reports to measure the Communication Attribute",
+   "venue": "Canadian Engineering Education Association, Toronto",
+   "year": 2017,
+   "status": "published"
+  },
+  {
+   "type": "pedagogical",
+   "authors": "D. Wright, J. Grove, R. Al-Hammoud, A. Milne, M. Pirnia",
+   "title": "Surveys for Simultaneous Direct and Indirect Assessment",
+   "venue": "Canadian Engineering Education Association, Toronto",
+   "year": 2017,
+   "status": "published"
+  },
+  {
+   "type": "pedagogical",
+   "authors": "R. Al-Hammoud, J. Grove, A. Milne, M. Pirnia, D. Wright",
+   "title": "Building Indicators by Consensus for Common Attributes",
+   "venue": "Canadian Engineering Education Association, Toronto",
+   "year": 2017,
+   "status": "published"
+  }
+ ],
+ "talks": [
+  {
+   "type": "talk",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, R. Duimering",
+   "title": "Explainability of Neural Network Solvers on Optimal Power Flow Problem",
+   "venue": "Artificial Intelligence (AI) and Digital Transformation (DX) Electric Power Summit, Stanford, California",
+   "year": 2025,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, P. Oteiza, R. Alvarez",
+   "title": "ML-based Algorithm for Solving the Transmission Network Expansion Planning Problem",
+   "venue": "25th International Symposium on Mathematical Programming, Montreal, Canada",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, D. Fuller, H. Shavandi",
+   "title": "Chance Constraint Models for the Operations of Storage Systems in Energy and Reserve Markets",
+   "venue": "European Conference on Operational Research, Copenhagen, Denmark",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, D. Fuller, H. Shavandi",
+   "title": "Optimal Dispatch of Energy Storage for Energy and Reserve Markets under Uncertainty",
+   "venue": "Canadian Operational Research Society, London, Ontario",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Hanna, M. Pirnia, C. Canizares",
+   "title": "Electric Planes: Optimal Routing and Fleet Assignment for Domestic Flights",
+   "venue": "Canadian Operational Research Society, London, Ontario",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "C. De Fazio, M. Pirnia, D. Scott",
+   "title": "Towards Sustainable Transportation: An Optimization Model for Electric Plane and High Speed Rail Integration",
+   "venue": "Institute of Industrial and Systems Engineers, Orlando, Florida",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "A. Keyvandarian, M. Pirnia, D. Scott",
+   "title": "Robust Optimal Design of Sustainable Aviation Fuel Supply Chain",
+   "venue": "Canadian Operational Research Society, London, Ontario",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, R. Duimering",
+   "title": "An Explainable Neural Network Model for DC-OPF Problem with Global Guarantees",
+   "venue": "Canadian Operational Research Society, London, Ontario",
+   "year": 2024,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia",
+   "title": "Operations and planning optimization models for Microgrids",
+   "venue": "CORS Conference, Montreal",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "F.C. Beylunioğlu, M. Pirnia, S. Chatterjee",
+   "title": "Optimal Operation of Distributed Energy Storage for improving Reliability, Emission, Profitability",
+   "venue": "Institute of Industrial & Systems Engineers (IISE)",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "F. Beylunioglu, M. Pirnia, R. Duimering",
+   "title": "Robust Training for ML Boosted AC-OPF",
+   "venue": "AAAI, Washington, DC",
+   "year": 2023,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pavlin, M. Pirnia, A. Rafiee",
+   "title": "Electricity Capacity Planning Models with Inverse Optimization-based Operational Cost Approximation",
+   "venue": "INFORMS Annual Meeting, Indianapolis",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia",
+   "title": "Chance Constrained Models for Energy Systems",
+   "venue": "CORS/INFORMS International Conference, Vancouver, BC",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "A. Rafiee, M. Pirnia, M. Pavlin",
+   "title": "Long Term Capacity Expansion Planning Models with Inverse Optimization-based Operational Cost Approximation",
+   "venue": "CORS/INFORMS International Conference, Vancouver, BC",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, A. Lotfi",
+   "title": "Constraint-guided Neural Networks",
+   "venue": "CORS/INFORMS International Conference, Vancouver, BC",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "F. Beylunioglu, M. Pirnia, R. Duimering",
+   "title": "Robust Training for ML Boosted AC-OPF",
+   "venue": "CORS/INFORMS International Conference, Vancouver, BC",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "F. Beylunioglu, M. Pirnia, R. Duimering",
+   "title": "Evaluating the Contribution of House Batteries and Solar Panel Systems to Reducing Carbon Footprint",
+   "venue": "CORS/INFORMS International Conference, Vancouver, BC",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, A. Lotfi",
+   "title": "Constraint-Guided Deep Neural Network for Solving Optimal Power Flow",
+   "venue": "22nd Power Systems Computation Conference, Porto, Portugal",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "C. Espinosa, M. Pirnia, C. Canizares",
+   "title": "A privacy Preserving Energy Management System for Cooperative Multiple Microgrids",
+   "venue": "11th Bulk Power Systems Dynamics and Control Symposium – IREP, Banff",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "E. Vera, C. Canizares, M. Pirnia",
+   "title": "Integration of Renewable Energy Sources for Low Emission Microgrids in Canadian Remote Communities",
+   "venue": "11th Bulk Power Systems Dynamics and Control Symposium – IREP, Banff",
+   "year": 2022,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia",
+   "title": "Machine Learning for Fresh Produce Logistics",
+   "venue": "Waterloo.AI: Industry Day - AI for Supply Chain, Waterloo, Ontario",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, H. Shavandi, D. Fuller",
+   "title": "Chance-constraint Model for The Operation Of Energy Storage",
+   "venue": "INFORMS Annual Meeting, Anaheim, CA",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, E. Vera, C. Canizares",
+   "title": "Multistage Stochastic Optimization and GIS for Planning of Multiple Microgrids",
+   "venue": "Canadian Operational Research Society - Energy and Environment Chapter, Virtual",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "A. Lotfi, M. Pirnia",
+   "title": "Solving Power System Problems Using Machine-Learning",
+   "venue": "Canadian Operational Research Society - Energy and Environment Chapter, Virtual",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, H. Shavandi, D. Fuller",
+   "title": "DataDriven Model for Generation Expansion Planning with Operational Constraints",
+   "venue": "Canadian Operational Research Society -Energy and Environment Chapter, Virtual",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, E. Vera, C. Canizares",
+   "title": "Electrification of Canadian Northern Communities, Using Low Emission Microgrids",
+   "venue": "Energy Modelling Initiative, Virtual",
+   "year": 2021,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J.D. Fuller, H. Shavandi",
+   "title": "Chance-Constrained Model for the operation of Electric Storage in Energy and Reserve Markets",
+   "venue": "INFORMS Annual Meeting, Virtual",
+   "year": 2020,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "J.D. Fuller, M. Pirnia",
+   "title": "Multicommodity Nonconvex Equilibrium Models",
+   "venue": "INFORMS Annual Meeting, Virtual",
+   "year": 2020,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "",
+   "title": "",
+   "venue": "M. Pirnia, Energy Modelling Initiative, Montreal, Dec. 2019",
+   "year": 2019,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J.D. Fuller, H. Shavandi",
+   "title": "Behavior of storage capacities in response to market prices",
+   "venue": "INFORMS Annual Meeting, Seattle, Washington",
+   "year": 2019,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, M. Gancarz",
+   "title": "What Clinical Skills do I need? Building a Clinical Course Recommendation System",
+   "venue": "Toronto Machine Learning Series, Toronto",
+   "year": 2019,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J.D. Fuller, H. Shavandi",
+   "title": "A Data-driven Model to Include Short Term Operational Constraints in a Generation Expansion Model for Ontario",
+   "venue": "INFORMS Annual Meeting, Phoenix, Arizona",
+   "year": 2018,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "H. Shavandi, M. Pirnia, J.D. Fuller",
+   "title": "A Mixed Complementarity Problem Extension to Find Near Equilibrium Electricity Prices for Non-convex Unit Commitment Models",
+   "venue": "INFORMS Annual Meeting, Houston, Texas",
+   "year": 2017,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares, K. Bhattacharya and A. Vaccaro",
+   "title": "An Affine Arithmetic Method to Solve the Stochastic Optimal Power Flow Problem in Microgrids",
+   "venue": "IN-FORMS Annual Meeting, Minneapolis, USA",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares, K. Bhattacharya and A. Vaccaro",
+   "title": "A Novel Affine Arithmetic Method to Solve Optimal Power Flow Problems with Uncertainties in Microgrids",
+   "venue": "IEEE PES Annual General Meeting, Vancouver, Canada",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares, K. Bhattacharya and A. Vaccaro",
+   "title": "An Affine Arithmetic Method to Solve Stochastic Optimal Power Flow Problems",
+   "venue": "Increasing Market and Planning Efficiency through Improved Software Conference, Federal Energy Regulatory Commission (FERC), Washington D.C., USA",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia",
+   "title": "A Case-Based Learning Approach to Teach Engineering Economics",
+   "venue": "Opportunities and New Directions Conference, Waterloo, Canada",
+   "year": 2013,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares and K. Bhattacharya",
+   "title": "An Affine Arithmetic Method to Solve the Stochastic Power Flow Problem Based on a Mixed Complementarity Formulation",
+   "venue": "IEEE PES General Meeting, San Diego, USA",
+   "year": 2012,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares and K. Bhattacharya",
+   "title": "Affine Arithmetic Method in Power System Applications",
+   "venue": "Increasing Market and Planning Efficiency through Improved Software Conference, Federal Energy Regulatory Commission (FERC), Washington D.C., USA",
+   "year": 2012,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J.D. Fuller",
+   "title": "Stochastic Optimal Transmission line Switching",
+   "venue": "Canadian Operations Research Society International Conference, Niagara Falls, Canada",
+   "year": 2012,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares and K. Bhattacharya",
+   "title": "A Novel Optimization Approach to Solve Power Flow Problem Using Complementarity Conditions",
+   "venue": "IEEE PES General Meeting, Detroit, USA",
+   "year": 2011,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, C. Canizares and K. Bhattacharya",
+   "title": "An Affine Arithmetic Method for stochastic Power Flow Analysis",
+   "venue": "Canadian Operation Research conference, St. John’s, Canada",
+   "year": 2011,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J.D. Fuller",
+   "title": "Effect of FIT Mechanism on Social Welfare in Ontario’s Electricity Market",
+   "venue": "Optimization Days conference, Montreal, Canada",
+   "year": 2010,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J.D. Fuller",
+   "title": "A Market Approach to Obtain Feed in Tariff Prices in Ontario’s Electricity Market",
+   "venue": "Sharing Discovery Conference, Waterloo, Canada",
+   "year": 2010,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, J. Nathwani and J.D. Fuller",
+   "title": "Effect of FIT Mechanism on Social Welfare in Ontario’s Electricity Market",
+   "venue": "INFORMS Annual Meeting, Austin, USA",
+   "year": 2010,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, and J.D. Fuller",
+   "title": "A Novel Approach for Calculating Capacity Payments in Electricity Markets",
+   "venue": "INFORMS Annual Meeting, San Diego, USA",
+   "year": 2009,
+   "status": "published"
+  },
+  {
+   "type": "talk",
+   "authors": "M. Pirnia, and J.D. Fuller",
+   "title": "Capacity Pricing in Electric Generation Expansion",
+   "venue": "CORS-INFORMS Annual Meeting, Toronto, Canada",
+   "year": 2009,
+   "status": "published"
+  }
+ ],
+ "grants": [
+  {
+   "funder": "NSERC Discovery Grant + NSERC Discovery Launch Supplement Grant",
+   "title": "Developing novel optimization models and algorithms for energy systems with renewable energy and storage capacities",
+   "start": 2019,
+   "end": 2027,
+   "status": "awarded",
+   "role": "Principal investigator"
+  },
+  {
+   "funder": "Alliance Missions: Anthropogenic greenhouse gas research",
+   "title": "Sustainable Aviation for Reducing Anthropogenic Greenhouse Gas Emission in Canadian Skies",
+   "start": 2023,
+   "end": 2026,
+   "status": "awarded",
+   "role": "Principal Investigator"
+  },
+  {
+   "funder": "Waterloo Institute for Sustainable Aeronautics (WISA)",
+   "title": "Electric Planes: Optimizing Battery Operation and Designing Airport Microgrids",
+   "start": 2023,
+   "end": 2024,
+   "status": "awarded",
+   "role": "Principal Investigator"
+  },
+  {
+   "funder": "US Department of Energy",
+   "title": "An Equitable, Affordable & Resilient Nationwide Energy System Transition (EARNEST)",
+   "start": 2023,
+   "end": 2028,
+   "status": "awarded",
+   "role": "co-Investigator - with Stanford University: Prof. Azevedo"
+  },
+  {
+   "funder": "Waterloo Institute for Sustainable Aeronautics (WISA)",
+   "title": "Transforming the Flight Training Industry to Advance International Competitive Standards and Achieve Low Carbon Performance",
+   "start": 2023,
+   "end": 2024,
+   "status": "awarded",
+   "role": "Collaborator"
+  },
+  {
+   "funder": "NRC: AI for Logistics Supply Chain Support Program",
+   "title": "Development of AI-based algorithms for monitoring and assessing integrity of goods in IoT-based urban logistics",
+   "start": 2022,
+   "end": 2025,
+   "status": "awarded",
+   "role": "Principal investigator"
+  },
+  {
+   "funder": "Waterloo Institute for Sustainable Aeronautics (WISA)",
+   "title": "Route-based Market Analysis of Emission Reduction Strategies for Sustainable Aviation: AI Optimization of Sustainable Aviation Fuels Allocation, Tourism (de)Marketing, and Electrification",
+   "start": 2023,
+   "end": 2024,
+   "status": "awarded",
+   "role": "Collaborator"
+  },
+  {
+   "funder": "Canada Foundation for Innovation (CFI)",
+   "title": "Electric Plane: Operational Testing of Low Carbon Aviation Technology",
+   "start": 2022,
+   "end": 2025,
+   "status": "awarded",
+   "role": "co-Investigator - with Paul Parker & Suzanne Kearns"
+  },
+  {
+   "funder": "New Frontiers in Research Fund, Transformation",
+   "title": "WINGS: Workforce Innovations for Next-Generation Sustainability",
+   "start": 2023,
+   "end": 2028,
+   "status": "submitted",
+   "role": "Co-principal investigator"
+  },
+  {
+   "funder": "Ontario Center for Innovation: Voucher for Innovation and Productivity",
+   "title": "Fleet Tesla Powerwall deployments and utility aggregation",
+   "start": 2020,
+   "end": 2022,
+   "status": "awarded",
+   "role": "Principal investigator"
+  },
+  {
+   "funder": "Energy Modelling Initiative, Natural Resource Canada",
+   "title": "Electrification of Canadian Northern Communities, Using Low Emission Micro-grids",
+   "start": 2020,
+   "end": 2021,
+   "status": "awarded",
+   "role": "Principal investigator"
+  },
+  {
+   "funder": "SSHRC: Partnership Engage",
+   "title": "Comparing Electric and Gas-Powered Flight Training in Canada",
+   "start": 2021,
+   "end": 2022,
+   "status": "awarded",
+   "role": "co-applicant"
+  },
+  {
+   "funder": "Interdisciplinary Center on Climate Change-Seed Fund",
+   "title": "Decarbonizing Canadian Air Travel: Flight Training to Sustainable Tourism and Regional Travel",
+   "start": 2020,
+   "end": 2021,
+   "status": "awarded",
+   "role": "Principal investigator"
+  },
+  {
+   "funder": "OMAFRA Grant",
+   "title": "The impact of organic amendments on soil health under a changing climate",
+   "start": 2019,
+   "end": 2021,
+   "status": "awarded",
+   "role": "Co-applicant"
+  },
+  {
+   "funder": "NSERC-NSF Grant",
+   "title": "Workshops on integrating consideration of diversity in NSE research",
+   "start": 2020,
+   "end": 2020,
+   "status": "awarded",
+   "role": "Principal Investigator"
+  }
+ ]
+}
