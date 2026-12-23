@@ -1,8 +1,9 @@
 """Weekly publication sync for mpirnia.com.
 
-Reads OpenAlex for Dr. Pirnia and for every person in data/people.json, and Google Scholar for
-Dr. Pirnia's profile when it answers. New works are appended to data/publications.json; existing
+Reads OpenAlex for Dr. Pirnia and for every person in content/people.json, and Google Scholar for
+Dr. Pirnia's profile when it answers. New works are appended to content/publications.json; existing
 entries are never edited or removed. Then run scripts/build.py to regenerate the pages.
+The site workflow runs this before every build and does not commit the result, so each build reads afresh.
 
     python3 scripts/update_publications.py            # sync
     python3 scripts/update_publications.py --selftest # quick check of the parsing
@@ -10,12 +11,11 @@ entries are never edited or removed. Then run scripts/build.py to regenerate the
 import datetime, json, os, re, sys, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUBS, PEOPLE = f'{ROOT}/data/publications.json', f'{ROOT}/data/people.json'
+PUBS, PEOPLE = f'{ROOT}/content/publications.json', f'{ROOT}/content/people.json'
 PIRNIA = 'A5000420621'            # OpenAlex author id
 SCHOLAR = 'l4Ocvg4AAAAJ'          # Google Scholar profile id
 UW = 'https://ror.org/01aff2v68'  # University of Waterloo
 MAILTO = 'mpirnia@uwaterloo.ca'   # OpenAlex asks for a contact address
-NEW_DAYS = 90                     # how long the "New from sync" tag stays on
 
 AREA_WORDS = [('aviation', r'aircraft|aviation|airport|e-plane|electric plane|flight'), ('microgrids', r'microgrid'),
               ('markets', r'market|pric|tariff|reserve|equilibri'), ('ml', r'neural|learning|data-driven'),
@@ -41,6 +41,10 @@ def areas(title):
     return [k for k, pat in AREA_WORDS if re.search(pat, title, re.I)] or ['energy']
 
 
+def aid(a):
+    return (a.get('author') or {}).get('id') or ''  # OpenAlex leaves some authors without an id
+
+
 def from_openalex(w, lab, today):
     loc = w.get('primary_location') or {}
     src = loc.get('source') or {}
@@ -51,7 +55,7 @@ def from_openalex(w, lab, today):
             'status': 'preprint' if kind == 'preprint' or re.search(r'arxiv|ssrn', venue, re.I) else 'published',
             'authors': '; '.join(fmt_author(a['author']['display_name']) for a in w.get('authorships', [])),
             'url': w.get('doi') or loc.get('landing_page_url') or '', 'areas': areas(w['title']),
-            'isNew': True, 'added': today, 'lab': lab, 'source': 'openalex'}
+            'isNew': (w.get('publication_year') or 0) >= int(today[:4]), 'added': today, 'lab': lab, 'source': 'openalex'}
 
 
 def works(author):
@@ -71,7 +75,7 @@ def find_author(name):
 
 def at_uw(w, author):
     """True when this author is listed with a University of Waterloo affiliation on this work."""
-    return any((a['author'].get('id') or '').endswith(author) and any(i.get('ror') == UW for i in a.get('institutions', [])) for a in w.get('authorships', []))
+    return any(aid(a).endswith(author) and any(i.get('ror') == UW for i in a.get('institutions', [])) for a in w.get('authorships', []))
 
 
 def scholar(today):
@@ -87,7 +91,7 @@ def scholar(today):
         if b.get('title'):
             out.append({'type': 'journal', 'title': b['title'], 'venue': b.get('citation', ''), 'year': int(b['pub_year']) if str(b.get('pub_year', '')).isdigit() else None,
                         'status': 'published', 'authors': '', 'url': f"https://scholar.google.com/citations?view_op=view_citation&citation_for_view={p.get('author_pub_id', '')}",
-                        'areas': areas(b['title']), 'isNew': True, 'added': today, 'lab': True, 'source': 'scholar'})
+                        'areas': areas(b['title']), 'isNew': str(b.get('pub_year')) >= today[:4], 'added': today, 'lab': True, 'source': 'scholar'})
     return out
 
 
@@ -96,10 +100,8 @@ def main():
     data = json.load(open(PUBS))
     items = data['items']
     seen = {norm(x['title']) for x in items}
-    for x in items:  # the tag fades after NEW_DAYS
-        x.setdefault('added', today)
-        if (datetime.date.today() - datetime.date.fromisoformat(x['added'])).days > NEW_DAYS:
-            x['isNew'] = False
+    for x in items:  # "New" means published this year
+        x['isNew'] = (x.get('year') or 0) >= int(today[:4]) and x.get('source') in ('openalex', 'scholar')
     found = []
     for w in works(PIRNIA):
         if w.get('title') and norm(w['title']) not in seen:
@@ -113,7 +115,7 @@ def main():
             continue
         for w in works(author):
             if w.get('title') and norm(w['title']) not in seen and at_uw(w, author):
-                lab = any(a['author']['id'].endswith(PIRNIA) for a in w.get('authorships', []))
+                lab = any(aid(a).endswith(PIRNIA) for a in w.get('authorships', []))
                 found.append(from_openalex(w, lab, today)); seen.add(norm(w['title']))
     for s in scholar(today):
         if norm(s['title']) not in seen:
@@ -134,6 +136,8 @@ def selftest():
          'authorships': [{'author': {'display_name': 'Elham Soufiani', 'id': 'https://openalex.org/A1'}, 'institutions': [{'ror': UW}]}]}
     r = from_openalex(w, False, '2026-12-05')
     assert r['status'] == 'preprint' and r['authors'] == 'Soufiani, E.' and r['type'] == 'journal' and at_uw(w, 'A1')
+    w['authorships'].append({'author': {'display_name': 'No Id', 'id': None}})  # OpenAlex sometimes sends these
+    assert at_uw(w, 'A1') and not any(aid(a).endswith(PIRNIA) for a in w['authorships'])
     print('selftest ok')
 
 

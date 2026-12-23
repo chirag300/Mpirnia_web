@@ -1,16 +1,25 @@
-"""Render the static site from data/*.json. Run: python3 scripts/build.py"""
-import json, re, html, os, math
+"""Render the static site from content/*.json into _site/. Run: python3 scripts/build.py
+
+content/cv.json (written by scripts/read_cv.py from Dr. Pirnia's CV) adds and updates students, papers, talks,
+funding, news and his title; the other files in content/ hold what a CV cannot: photos, project write-ups, his journey.
+"""
+import json, re, html, os, math, shutil, difflib, datetime, unicodedata
 from collections import Counter
+from update_publications import areas as title_areas
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = f'{ROOT}/_site'
+STATIC = ['css', 'js', 'fonts', 'img', 'capstone-projects']
 E = html.escape
-load = lambda n: json.load(open(f'{ROOT}/data/{n}.json'))
+load = lambda n: json.load(open(f'{ROOT}/content/{n}.json'))
 PUBS = load('publications')
 LAB = [x for x in PUBS['items'] if x.get('lab', True) and x.get('year')]  # works with Dr. Pirnia; members' other papers show on the team page only
 PPL = load('people')
 PEOPLE = {p['id']: p for p in PPL['people']}
 PROJ = load('projects')
 JOUR = load('journey')
+CV = load('cv') if os.path.exists(f'{ROOT}/content/cv.json') else {}
+TODAY = datetime.date.today()
 EMAIL = 'mpirnia@uwaterloo.ca'
 TYPE = {'journal': 'Journal', 'conference': 'Conference', 'report': 'Report', 'pedagogical': 'Teaching', 'thesis': 'Thesis', 'book': 'Book'}
 AREAS = [('aviation', 'Electric aviation'), ('microgrids', 'Microgrids'), ('markets', 'Electricity markets'), ('ml', 'Machine learning'),
@@ -54,6 +63,134 @@ def wsize(rel):
 
 
 assert wsize('people/pirnia.webp') == (640, 640)
+
+shutil.rmtree(OUT, ignore_errors=True)
+for d in STATIC:
+    shutil.copytree(f'{ROOT}/{d}', f'{OUT}/{d}')
+
+
+# ---------- what the CV adds ----------
+# The CV is the source of truth for who is in the group, their dates and topics, and for papers, talks and funding.
+# people.json keeps what a CV has no room for (photos, nicer wording); "keep": ["years", ...] on a person stops the CV
+# from changing those fields.
+RANK = {'pdf': 0, 'phd': 1, 'masc': 2, 'ura': 3}
+ROLE = {'pdf': ('Postdoctoral fellow', 'Postdoctoral fellow'), 'phd': ('PhD candidate', 'PhD'), 'masc': ('MASc student', 'MASc'),
+        'ura': ('Undergraduate researcher', 'Undergraduate researcher')}
+TERM = lambda m: 'Winter' if m <= 4 else 'Summer' if m <= 8 else 'Fall'
+
+
+def key(name):
+    return re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode().lower()).strip()
+
+
+def similar(a, b, cut):
+    return difflib.SequenceMatcher(None, key(a), key(b)).ratio() >= cut
+
+
+def ymd(s):
+    y, _, m = (s or '').partition('-')
+    return (int(y), int(m or 0)) if y else (0, 0)
+
+
+def when(s):
+    y, m = ymd(s)
+    return f'{MONTHS[m - 1]} {y}' if m else str(y)
+
+
+def is_current(e):
+    return e['end'] is None or 'leave' in e['role'].lower() or ymd(e['end']) >= (TODAY.year, TODAY.month)
+
+
+def span_text(e):
+    (ys, ms), (ye, me) = ymd(e['start']), ymd(e['end'])
+    if 'leave' in e['role'].lower():
+        return f'from {when(e["start"])}'
+    if e['end'] is None:
+        return f'{when(e["start"])} to present'
+    if e['group'] == 'ura' and ys == ye:
+        return f'{TERM(ms)} {ys}' if ms and me and me - ms <= 4 else str(ys)  # a four-month term, named by its start
+    return str(ys) if ys == ye else f'{ys} to {ye}'
+
+
+def role_text(e, cur):
+    if e['program']:
+        return f'{e["program"].replace("-", " ")} researcher'
+    return ROLE[e['group']][0 if cur else 1] + (', on leave' if 'leave' in e['role'].lower() else '')
+
+
+def merge_people(people, cvp):
+    groups = {}
+    for e in cvp:
+        name = next((n for n in groups if similar(n, e['name'], .85)), e['name'])
+        groups.setdefault(name, []).append(e)
+    out = [dict(p) for p in people]
+    for name, es in groups.items():
+        es.sort(key=lambda e: (not is_current(e), RANK[e['group']]))
+        top, cur = es[0], is_current(es[0])
+        new = {'group': top['group'], 'current': cur, 'years': span_text(top), 'role': role_text(top, cur), 'topic': top['topic'],
+               'cosup': top['cosup'], 'prev': '; '.join(f'{ROLE[e["group"]][1]} {span_text(e)}: {e["topic"]}' for e in es[1:])}
+        p = next((q for q in out if q['group'] != 'faculty' and similar(q['name'], name, .85)), None)
+        if p is None:
+            pid = re.sub(r'[^a-z]+', '-', key(name)).strip('-')
+            p = {'id': pid, 'name': ' '.join(w if w.isupper() and len(w) < 4 else w[:1].upper() + w[1:].lower() if w.isupper() else w for w in name.split()),
+                 'photo': pid if os.path.exists(f'{ROOT}/img/people/{pid}.webp') else None, 'areas': [], 'keys': [name.split()[-1].title() + ',']}
+            out.append(p)
+        else:  # the curated wording wins while it still says the same thing
+            if p['group'] == new['group'] and p['current'] == new['current']:
+                new['role'] = p['role']
+            for f, cut in (('topic', .6), ('cosup', .8)):
+                if p.get(f) and similar(p[f], new[f], cut):
+                    new[f] = p[f]
+            if p.get('prev') and new['prev']:
+                new['prev'] = p['prev']
+        for f in p.get('keep', []):
+            new.pop(f, None)
+        p.update(new)
+    return out
+
+
+def cv_authors(a):
+    return '; '.join(f'{n.split()[-1]}, {" ".join(n.split()[:-1])}' for n in re.split(r',\s*(?:and\s+)?|\s+and\s+', a) if len(n.split()) > 1)
+
+
+if CV:
+    PPL['people'] = merge_people(PPL['people'], CV['people'])
+    PEOPLE = {p['id']: p for p in PPL['people']}
+    for c in CV['publications']:  # papers on the CV that the weekly sync has not found
+        if c['status'] == 'published' and c['title'] and c['year'] and not any(similar(c['title'], x['title'], .9) for x in PUBS['items']):
+            PUBS['items'].append({'type': c['type'], 'title': c['title'], 'venue': c['venue'], 'year': c['year'], 'status': 'published',
+                                  'authors': cv_authors(c['authors']), 'url': '', 'areas': title_areas(c['title']), 'isNew': c['year'] >= TODAY.year, 'lab': True, 'source': 'cv'})
+    LAB = [x for x in PUBS['items'] if x.get('lab', True) and x.get('year')]
+POSITION = (CV.get('positions') or [{'org': 'University of Waterloo', 'title': 'Associate Professor', 'unit': 'Department of Management Science and Engineering'}])
+TITLE = f'{POSITION[0]["title"]}, {re.sub(r"^Department of ", "", POSITION[0]["unit"])}'
+WHO = ', '.join([f'{POSITION[0]["title"]} at the {POSITION[0]["org"]}'] + [f'{p["title"].split(" - ")[0]} of the {p["org"]}' for p in POSITION[1:]]) + ', PhD (Waterloo, 2014) and PEng.'
+GRANTS = sorted([g for g in CV.get('grants', []) if g['status'] == 'awarded'], key=lambda g: (-g['start'], g['title']))
+
+
+def news(limit=6):
+    """The newest dated things on the CV: who joined or finished, new papers, new funding."""
+    name = {e['name']: next((p['name'] for p in PPL['people'] if similar(p['name'], e['name'], .85)), e['name']) for e in CV.get('people', [])}
+    joined = {}
+    items = []
+    for e in CV.get('people', []):
+        if e['group'] == 'ura':
+            joined.setdefault(e['start'], []).append(name[e['name']])
+        elif e['group'] == 'pdf':
+            items.append((ymd(e['start']), f'{name[e["name"]]} joined the group as a postdoctoral fellow', 'Team', 'team.html'))
+        else:
+            items.append((ymd(e['start']), f'{name[e["name"]]} started a {ROLE[e["group"]][1]}', 'Team', 'team.html'))
+            if e['end'] and 'leave' not in e['role'].lower() and ymd(e['end']) <= (TODAY.year, TODAY.month):
+                items.append((ymd(e['end']), f'{name[e["name"]]} completed a {ROLE[e["group"]][1]}', 'Team', 'team.html'))
+    for start, ns in joined.items():
+        who = ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' and ' + ns[-1]
+        items.append((ymd(start), f'{who} joined as undergraduate researcher{"s" if len(ns) > 1 else ""}', 'Team', 'team.html'))
+    for c in CV.get('publications', []):
+        if c['status'] == 'published' and c['type'] in ('journal', 'book') and c['year']:
+            items.append(((c['year'], 0), f'{c["title"]}, in {c["venue"]}', 'New paper', 'publications.html'))
+    for g in GRANTS:
+        items.append(((g['start'], 0), f'{g["title"]}, funded by {g["funder"]}', 'Funding', 'projects.html#funding'))
+    items = [x for x in items if x[0] <= (TODAY.year, 12)]
+    return sorted(items, key=lambda x: x[0], reverse=True)[:limit]
 
 
 def img(rel, alt, r, cls='', lazy=True, extra=''):
@@ -227,7 +364,7 @@ def foot(r):
 <div><h3>Elsewhere</h3><ul>{links}</ul></div><div><h3>This site</h3><ul><li><a href="{r}index.html">Home</a></li>{pages}</ul></div></div>
 </div>
 <div class="foot__mark" aria-hidden="true">PIRNIA</div>
-<p class="container foot__small">Publications update every Monday from Google Scholar and OpenAlex. Photos from Dr. Pirnia’s LinkedIn posts and the University of Waterloo. Logos belong to their organizations.</p>
+<p class="container foot__small">The site updates from Dr. Pirnia’s CV, and every Monday from Google Scholar and OpenAlex. Photos from Dr. Pirnia’s LinkedIn posts and the University of Waterloo. Logos belong to their organizations.</p>
 </footer>
 <script src="{r}js/vendor/gsap.min.js" defer></script><script src="{r}js/vendor/ScrollTrigger.min.js" defer></script><script src="{r}js/vendor/lenis.min.js" defer></script><script src="{r}js/site.js" defer></script>
 </body>
@@ -237,11 +374,11 @@ def foot(r):
 
 def page(path, title, desc, cur, body):
     r = '../' * path.count('/')
-    os.makedirs(os.path.dirname(f'{ROOT}/{path}') or ROOT, exist_ok=True)
+    os.makedirs(os.path.dirname(f'{OUT}/{path}'), exist_ok=True)
     doc = head(title, desc, r) + f'<body data-page="{cur or "home"}">\n' + nav(r, cur) + f'<main id="main">{body(r)}</main>\n' + foot(r)
     parts = re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)', doc, flags=re.S)  # curly apostrophes in text only
     doc = ''.join(p if p.startswith('<') else re.sub(r"(?<=\w)'(?=\w)", '’', p) for p in parts)
-    with open(f'{ROOT}/{path}', 'w') as f:
+    with open(f'{OUT}/{path}', 'w') as f:
         f.write(doc)
 
 
@@ -281,7 +418,7 @@ def rail(ps, r, cls=''):
     return f'<ul class="rail {cls}" data-rail>' + ''.join(badge(p, r, i, 'hero' not in cls or i > 5) for i, p in enumerate(ps)) + '</ul>'
 
 
-CREW = ['pirnia', 'elham', 'fei', 'chirag', 'marzieh', 'aamer', 'joshua']
+CREW = ['pirnia'] + [p['id'] for p in sorted(PPL['people'], key=lambda p: RANK.get(p['group'], 9)) if p['current'] and p['group'] in ('pdf', 'phd', 'masc')]
 
 
 # ---------- home ----------
@@ -313,7 +450,7 @@ def home(r):
     hero = sec('hero', 'sky', f'''<div class="giant" aria-hidden="true" data-speed="-0.12">{giant}</div>
 <div class="container hero__grid">
 <div class="hero__text"><a class="hero__uw" href="https://uwaterloo.ca/management-science-engineering/">{logo("waterloo.svg", "University of Waterloo", r, "logo--uw")}</a>
-<h1 class="hero__h">Mehrdad Pirnia</h1><p class="hero__role">Associate Professor, Management Science and Engineering</p>
+<h1 class="hero__h">Mehrdad Pirnia</h1><p class="hero__role">{E(TITLE)}</p>
 <p class="hero__lede">Optimization and machine learning for power grids, electricity markets, supply chains and electric aviation.</p>
 <div class="acts">{btn(f"{r}projects.html", "See the research", cursor="Open")}<a class="link" href="{r}journey.html">Follow his journey</a></div></div>
 <figure class="hero__portrait" data-speed="0.08">{img("hero/pirnia.webp", "Mehrdad Pirnia, smiling, in a dark blazer and white shirt", r, lazy=False, extra=' fetchpriority="high"')}</figure></div>''')
@@ -323,13 +460,15 @@ def home(r):
     facts = ''.join(f'<li class="fact"><b>{v}</b><span>{t}</span></li>' for v, t in nums)
     chips = ''.join(f'<li class="chip">{E(c)}</li>' for c in EXPERTISE)
     intro = sec('intro', 'white', f'''<div class="container intro__grid">
-<div class="intro__main"><p class="intro__who">Associate Professor at the University of Waterloo, Associate Director of the Waterloo Institute for Sustainable Aeronautics, PhD (Waterloo, 2014) and PEng.</p>
+<div class="intro__main"><p class="intro__who">{E(WHO)}</p>
 <p class="scatter intro__text">{words(STATEMENT)}</p>
 <h2 class="small-h">Expertise</h2><ul class="chips chips--flat">{chips}</ul></div>
 <div class="intro__snaps">{snap("moments/emh-2026-panel.webp", "Mehrdad Pirnia on the AI panel at the Energy Modelling Hub", r, "Energy Modelling Hub, 2026", -3, -0.1)}{snap("moments/class-selfie.webp", "Mehrdad Pirnia taking a selfie with his MSE 100 class", r, "MSE 100, Case Day", 4, 0.08)}</div>
 <ul class="facts facts--row">{facts}</ul>
 </div>''')
 
+    feed = ''.join(f'<li><a class="news" href="{r}{u}" data-cursor="Open"><span class="news__t">{E(t)}</span><span class="news__s">{k}, {when(f"{y}-{m}" if m else str(y))}</span><span class="news__go" aria-hidden="true">{ARROW}</span></a></li>' for (y, m), t, k, u in news())
+    newsec = sec('media newsfeed', 'sky', f'<div class="container"><div class="head"><h2 class="heading">News</h2><p>The latest from his CV: people, papers and funding.</p></div><ul class="newslist">{feed}</ul></div>', 'news') if CV else ''
     aff = sec('aff', 'ink', f'''<div class="container"><div class="head"><h2 class="heading">Where he has worked</h2><p>A university, a regulator, a grid operator, industry and a telecom.</p></div>{logos(r)}</div>''')
 
     cards = ''.join(f'''<li><a class="icard" href="{r}projects/{p["slug"]}.html" data-cursor="Open">
@@ -352,9 +491,9 @@ def home(r):
 {rail([PEOPLE[k] for k in CREW], r)}<div class="container acts">{btn(f"{r}team.html", "Meet the whole team", "ink")}</div>''')
 
     latest = sorted(LAB, key=lambda x: (-x['year'], x['title']))
-    pubs = sec('board', 'ink', f'''<div class="container"><div class="head"><h2 class="heading">Latest papers</h2><p>Updated every Monday from Google Scholar and OpenAlex.</p></div>
+    pubs = sec('board', 'ink', f'''<div class="container"><div class="head"><h2 class="heading">Latest papers</h2><p>From his CV, and every Monday from Google Scholar and OpenAlex.</p></div>
 {board(latest, r, 5)}<div class="acts">{btn(f"{r}publications.html", f"All {len(LAB)} publications")}</div></div>''')
-    return hero + intro + aff + fleet + career + people + crew + pubs
+    return hero + intro + newsec + aff + fleet + career + people + crew + pubs
 
 
 
@@ -424,6 +563,15 @@ page('journey.html', 'His journey, Mehrdad Pirnia', 'Dr. Mehrdad Pirnia’s care
 
 
 # ---------- projects ----------
+def grant_years(g):
+    return str(g['start']) if g['end'] == g['start'] else f'{g["start"]} to {g["end"]}'
+
+
+def grant_role(g):
+    r = re.sub(r'\b(Investigator|Applicant|Principal)\b', lambda m: m.group(1).lower(), g['role']).replace(' - with ', ', with ')
+    return r[:1].upper() + r[1:]
+
+
 def projects(r):
     by = {}
     for p in PROJ['projects']:
@@ -436,7 +584,9 @@ def projects(r):
     lst = sec('plist', 'white', f'<div class="container">{groups}</div><div class="peek" aria-hidden="true"><img src="{r}img/{PROJ["projects"][0]["hero"]}" alt=""></div>', 'list', 'All projects')
     other = ''.join(f'<li class="thread">{face(PEOPLE[pid], r, "thread__img")}<div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>' for t, d, pid in PROJ['other'])
     oth = sec('others', 'sky', f'<div class="container"><div class="head"><h2 class="heading">Other threads</h2><p>Smaller lines of work, each led by one student.</p></div><ul class="threads">{other}</ul></div>')
-    return hero + lst + oth
+    rows = ''.join(f'<li class="row"><span class="row__y">{grant_years(g)}</span><span class="row__t">{E(g["title"])}<span class="row__by">{E(grant_role(g))}</span></span><span class="row__v">{E(g["funder"])}</span><span class="row__k">Funded</span></li>' for g in GRANTS)
+    fund = sec('board', 'ink', f'<div class="container"><div class="head"><h2 class="heading">Research funding</h2><p>{len(GRANTS)} awarded grants, from his CV.</p></div><ol class="rows">{rows}</ol></div>', 'funding') if GRANTS else ''
+    return hero + lst + fund + oth
 
 
 page('projects.html', 'Projects, Pirnia Lab', 'Electricity markets, microgrids, neural power-flow solvers, fault detection, fresh food supply chains and electric aviation: the projects of Dr. Mehrdad Pirnia’s group.', 'projects', projects)
@@ -478,7 +628,8 @@ for i, p in enumerate(PROJ['projects']):
 
 # the old research pages now point at their projects
 for old, new in [('aviation', 'electric-plane'), ('microgrids', 'airport-microgrids'), ('markets', 'markets-storage'), ('ml', 'neural-solvers'), ('capstone', 'capstone')]:
-    with open(f'{ROOT}/research/{old}.html', 'w') as f:
+    os.makedirs(f'{OUT}/research', exist_ok=True)
+    with open(f'{OUT}/research/{old}.html', 'w') as f:
         f.write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="description" content="This page moved."><meta http-equiv="refresh" content="0; url=../projects/{new}.html"><link rel="canonical" href="../projects/{new}.html"></head><body><p>This page moved to <a href="../projects/{new}.html">its project page</a>.</p></body></html>\n')
 
 
@@ -516,7 +667,7 @@ def publications(r):
     tc = Counter(x['type'] for x in items)
     seg = lambda key, opts: f'<div class="seg seg--wrap" role="group" aria-label="{key}">' + ''.join(f'<button type="button" data-key="{key}" data-val="{v}" aria-pressed="{str(v == "all").lower()}">{n}</button>' for v, n in opts) + '</div>'
     n_new = sum(x['isNew'] for x in items)
-    hero = sec('hero hero--sub pubhero', 'ink', f'''<div class="container"><div class="sub__text"><h1 class="sub__h">Publications</h1><p class="hero__lede">{len(items)} papers, reports and theses, refreshed every Monday from Google Scholar and OpenAlex.{f" The last refresh found {n_new} new." if n_new else ""}</p>
+    hero = sec('hero hero--sub pubhero', 'ink', f'''<div class="container"><div class="sub__text"><h1 class="sub__h">Publications</h1><p class="hero__lede">{len(items)} papers, reports and theses, from his CV and, every Monday, Google Scholar and OpenAlex.{f" The last refresh found {n_new} new." if n_new else ""}</p>
 <div class="acts">{btn("#list", "Search them", cursor="Go")}<a class="link" href="{LINKS[0][1]}">Google Scholar</a></div></div></div>''')
     years = []
     for x in items:
@@ -591,7 +742,11 @@ TALKS = [
  (2010, "Effect of FIT mechanism on social welfare in Ontario's electricity market", 'INFORMS, Austin'),
  (2009, 'A novel approach for calculating capacity payments in electric generation expansion', 'INFORMS, San Diego'),
  (2009, 'Capacity pricing in electric generation expansion', 'CORS-INFORMS Annual Meeting, Toronto')]
-assert len(TALKS) == 48
+assert len(TALKS) >= 48
+for t in CV.get('talks', []):  # talks on the CV that this list lacks (same title, same year)
+    if t['title'] and t['year'] and not any(y == t['year'] and similar(t['title'], x, .8) for y, x, *_ in TALKS):
+        TALKS.append((t['year'], t['title'], t['venue']))
+TALKS.sort(key=lambda t: -t[0])
 
 
 def teaching(r):
